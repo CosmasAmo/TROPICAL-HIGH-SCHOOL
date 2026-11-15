@@ -36,7 +36,7 @@ export default function Navbar() {
   const activeSocials = SOCIAL_FIELDS.filter((item) => socials?.[item.key]);
 
   return (
-    <header className="relative z-40">
+    <>
       <div className="bg-forest-950 text-cream/75">
         <div className="container-page flex h-9 items-center justify-between gap-4 text-[0.66rem] font-medium uppercase tracking-[0.16em]">
           <p className="truncate">
@@ -80,9 +80,9 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div
+      <header
         className={cn(
-          'border-b border-forest-900/10 bg-cream/95 backdrop-blur transition-shadow duration-300',
+          'sticky top-0 z-40 border-b border-forest-900/10 bg-cream/95 backdrop-blur-md transition-shadow duration-300',
           scrolled && 'shadow-[0_10px_40px_-28px_rgba(12,42,28,0.6)]',
         )}
       >
@@ -131,7 +131,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
       <AnimatePresence>
         {open ? (
@@ -213,6 +213,6 @@ export default function Navbar() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
