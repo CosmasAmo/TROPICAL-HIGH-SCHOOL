@@ -26,7 +26,7 @@ export default function Seo({
     'Tropical High School, Idudi, is a mixed day and boarding secondary school in Bugweri District, Eastern Uganda, offering O-Level, A-Level and UVTAB vocational programmes.';
   const canonicalPath = path || location.pathname;
   const canonical = `${window.location.origin}${canonicalPath === '/' ? '/' : canonicalPath.replace(/\/$/, '')}`;
-  const ogImage = absoluteUrl(image || seo?.og_image || '/uploads/school/hero.webp');
+  const ogImage = absoluteUrl(image || seo?.og_image || '/uploads/school/gate-assembly.webp');
 
   const structuredData = jsonLd
     ? Array.isArray(jsonLd)
@@ -40,7 +40,7 @@ export default function Seo({
           alternateName: profile?.shortName || 'THS',
           description: metaDescription,
           url: window.location.origin,
-          logo: absoluteUrl(profile?.logoUrl || '/favicon.svg'),
+          logo: absoluteUrl(profile?.logoUrl || '/school-badge.png'),
           image: ogImage,
           slogan: profile?.motto,
           foundingDate: profile?.foundedYear ? String(profile.foundedYear) : undefined,

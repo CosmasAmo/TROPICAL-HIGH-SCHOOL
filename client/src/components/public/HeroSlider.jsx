@@ -10,106 +10,88 @@ import {
   BookOpen,
   Hammer,
   Trophy,
-  ShieldCheck,
+  MapPin,
 } from 'lucide-react';
 import SmartImage from '../common/SmartImage';
+import { SITE_IMAGES } from '../../lib/siteImages';
 import { cn } from '../../lib/utils';
 
+// Keep slide text short: a small eyebrow, one headline and a single short sentence.
 export const DEFAULT_ACADEMIC_SLIDES = [
   {
     id: 'foundation',
-    pathwayKey: 'foundation',
-    pathwayLabel: 'School Ethos',
-    tag: 'Foundation & Ethos',
-    icon: GraduationCap,
-    eyebrow: 'Idudi, Bugweri District • Eastern Uganda',
-    headline: 'A firm foundation for a purposeful future.',
-    headlineAccent: 'Where dreams are made real.',
-    intro:
-      'Tropical High School is a mixed day and boarding secondary school offering O-Level, A-Level and practical vocational programmes in the heart of Bugweri District, Eastern Uganda.',
-    primaryLabel: 'Start an admission enquiry',
+    pathwayLabel: 'Welcome',
+    icon: MapPin,
+    eyebrow: 'Idudi · Bugweri District',
+    headline: 'Where dreams are made real.',
+    headlineAccent: '',
+    intro: 'A mixed day and boarding secondary school in Eastern Uganda.',
+    primaryLabel: 'Apply now',
     primaryLink: '/admissions',
     secondaryLabel: 'Discover our school',
     secondaryLink: '/about',
-    trustLine: 'Licensed and registered under the Ministry of Education and Sports • UNEB Centre No. U3834',
-    imageUrl: '/uploads/school/hero.webp',
-    imageAlt: 'Tropical High School campus and school community in Idudi, Bugweri District',
+    imageUrl: SITE_IMAGES.gate,
+    imageAlt: 'Tropical High School students at the main gate in Idudi, Bugweri District',
   },
   {
     id: 'olevel',
-    pathwayKey: 'olevel',
     pathwayLabel: 'O-Level (S1–S4)',
-    tag: 'Lower Secondary',
     icon: BookOpen,
-    eyebrow: 'Academic Pathway • Senior 1 to Senior 4',
-    headline: 'Nurturing bright minds through broad-based O-Level education.',
-    headlineAccent: 'Excellence in science, humanities & character.',
-    intro:
-      'Delivering Uganda’s lower secondary curriculum with student-centred science practicals, continuous assessment, dedicated mentorship, and strong moral grounding.',
-    primaryLabel: 'Explore O-Level academics',
+    eyebrow: 'O-Level · S1–S4',
+    headline: 'Strong foundations for bright minds.',
+    headlineAccent: '',
+    intro: 'A broad curriculum in the sciences, arts and character.',
+    primaryLabel: 'Explore O-Level',
     primaryLink: '/academics',
-    secondaryLabel: 'Admission requirements',
+    secondaryLabel: 'Admissions',
     secondaryLink: '/admissions',
-    trustLine: 'Mixed Day & Boarding • UNEB Examination Centre U3834 • Dedicated Teaching Staff',
-    imageUrl: '/uploads/school/campus-1.webp',
-    imageAlt: 'Tropical High School O-Level students engaged in classroom study',
+    imageUrl: SITE_IMAGES.olevelStudents,
+    imageAlt: 'Tropical High School O-Level students in their green uniform',
   },
   {
     id: 'alevel',
-    pathwayKey: 'alevel',
     pathwayLabel: 'A-Level (S5–S6)',
-    tag: 'Advanced Secondary',
     icon: GraduationCap,
-    eyebrow: 'Academic Pathway • Senior 5 to Senior 6',
-    headline: 'Advanced secondary education that prepares leaders for university.',
-    headlineAccent: 'Rigorous science & humanities subject combinations.',
-    intro:
-      'Structured A-Level learning designed to build critical thinking, university readiness, career independence, and leadership in a disciplined environment.',
-    primaryLabel: 'View A-Level combinations',
+    eyebrow: 'A-Level · S5–S6',
+    headline: 'Ready for university and beyond.',
+    headlineAccent: '',
+    intro: 'Science and arts combinations, taught with purpose.',
+    primaryLabel: 'Explore A-Level',
     primaryLink: '/academics',
-    secondaryLabel: 'Apply for S5 intake',
+    secondaryLabel: 'Apply for S5',
     secondaryLink: '/admissions',
-    trustLine: 'Equipped Science Laboratories • ICT Suites • Dedicated Study Library',
-    imageUrl: '/uploads/school/campus-5.webp',
-    imageAlt: 'Tropical High School Advanced Level students in focused study',
+    imageUrl: SITE_IMAGES.alevelWalkGate,
+    imageAlt: 'Tropical High School A-Level students in their navy blue uniform',
   },
   {
     id: 'vocational',
-    pathwayKey: 'vocational',
     pathwayLabel: 'UVTAB Vocational',
-    tag: 'Practical Skills',
     icon: Hammer,
-    eyebrow: 'Hands-on Skills • UVTAB Certified',
-    headline: 'Equipping learners with practical, career-ready vocational skills.',
-    headlineAccent: 'Empowering self-reliant, job-ready youth.',
-    intro:
-      'Certified hands-on training in Fashion & Design, Computer Applications, Electrical Installation, and Carpentry & Joinery alongside secondary education.',
-    primaryLabel: 'Explore vocational programmes',
+    eyebrow: 'UVTAB Vocational',
+    headline: 'Practical skills for real life.',
+    headlineAccent: '',
+    intro: 'Fashion, computing, carpentry and electrical installation.',
+    primaryLabel: 'Explore programmes',
     primaryLink: '/academics',
-    secondaryLabel: 'Enquire about skills intake',
+    secondaryLabel: 'Enquire',
     secondaryLink: '/contact',
-    trustLine: 'UVTAB Vocational Examination Centre • Real-World Practical Workshops',
-    imageUrl: '/uploads/school/campus-6.webp',
-    imageAlt: 'Students receiving practical vocational training at Tropical High School workshops',
+    imageUrl: SITE_IMAGES.fashionDesign,
+    imageAlt: 'Tropical High School students in a Fashion & Design practical lesson',
   },
   {
     id: 'talent',
-    pathwayKey: 'talent',
-    pathwayLabel: 'Talent & Sports',
-    tag: 'Co-Curricular',
+    pathwayLabel: 'Sports & Talent',
     icon: Trophy,
-    eyebrow: 'Holistic Education • Sports & Creative Arts',
-    headline: 'Fostering all-round champions in sports, music, debate & leadership.',
-    headlineAccent: 'Unlocking creative potential beyond the classroom.',
-    intro:
-      'Vibrant student life featuring competitive sports, inter-house Music Dance & Drama (MDD), debate championships, scouting, and faith-based student fellowships.',
-    primaryLabel: 'Discover student life',
-    primaryLink: '/facilities',
-    secondaryLabel: 'View school gallery',
+    eyebrow: 'Sports & Co-curricular',
+    headline: 'Talent beyond the classroom.',
+    headlineAccent: '',
+    intro: 'Football, netball, music, drama and debate.',
+    primaryLabel: 'Discover school life',
+    primaryLink: '/school-life',
+    secondaryLabel: 'View gallery',
     secondaryLink: '/gallery',
-    trustLine: 'Active Inter-House MDD • Football & Athletics • Debate & Public Speaking Club',
-    imageUrl: '/uploads/school/campus-4.webp',
-    imageAlt: 'Tropical High School student talent, sports, and co-curricular activities',
+    imageUrl: SITE_IMAGES.sportsCelebration,
+    imageAlt: 'Tropical High School football team celebrating together',
   },
 ];
 
@@ -135,26 +117,36 @@ const textVariants = {
   },
 };
 
+// Values from the original (long) seeded homepage hero. If the database still holds
+// one of these, the shorter built-in slide text/image is used instead.
+const LEGACY_HERO_VALUES = new Set([
+  'Idudi, Bugweri District • Eastern Uganda',
+  'A firm foundation for a purposeful future.',
+  'Where dreams are made real.',
+  'Tropical High School is a mixed day and boarding secondary school offering O-Level, A-Level and practical vocational programmes in the heart of Bugweri District, Eastern Uganda.',
+  'Start an admission enquiry',
+  '/uploads/school/hero.webp',
+  'Tropical High School campus and school community in Idudi, Bugweri District',
+]);
+
+const pick = (value, fallback) => (value && !LEGACY_HERO_VALUES.has(value) ? value : fallback);
+
 export default function HeroSlider({ heroSettings = {} }) {
-  // Merge custom CMS settings into first slide if available
+  // Merge custom CMS settings (Admin → Homepage → Hero) into the first slide.
   const slides = DEFAULT_ACADEMIC_SLIDES.map((slide, index) => {
     if (index === 0 && Object.keys(heroSettings).length > 0) {
       return {
         ...slide,
-        eyebrow: heroSettings.eyebrow || slide.eyebrow,
-        headline: heroSettings.headline || slide.headline,
-        headlineAccent:
-          heroSettings.headline_accent !== undefined
-            ? heroSettings.headline_accent
-            : slide.headlineAccent,
-        intro: heroSettings.intro || slide.intro,
-        primaryLabel: heroSettings.primary_label || slide.primaryLabel,
+        eyebrow: pick(heroSettings.eyebrow, slide.eyebrow),
+        headline: pick(heroSettings.headline, slide.headline),
+        headlineAccent: pick(heroSettings.headline_accent, slide.headlineAccent),
+        intro: pick(heroSettings.intro, slide.intro),
+        primaryLabel: pick(heroSettings.primary_label, slide.primaryLabel),
         primaryLink: heroSettings.primary_link || slide.primaryLink,
-        secondaryLabel: heroSettings.secondary_label || slide.secondaryLabel,
+        secondaryLabel: pick(heroSettings.secondary_label, slide.secondaryLabel),
         secondaryLink: heroSettings.secondary_link || slide.secondaryLink,
-        trustLine: heroSettings.trust_line || slide.trustLine,
-        imageUrl: heroSettings.image_url || slide.imageUrl,
-        imageAlt: heroSettings.image_alt || slide.imageAlt,
+        imageUrl: pick(heroSettings.image_url, slide.imageUrl),
+        imageAlt: pick(heroSettings.image_alt, slide.imageAlt),
       };
     }
     return slide;
@@ -337,12 +329,6 @@ export default function HeroSlider({ heroSettings = {} }) {
                   <span>{activeSlide.secondaryLabel}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-              </div>
-
-              {/* Trust Badge */}
-              <div className="mt-5 flex max-w-2xl items-center gap-2 text-[0.72rem] leading-5 text-cream/80 drop-shadow-sm sm:text-xs">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
-                <span>{activeSlide.trustLine}</span>
               </div>
             </motion.div>
           </AnimatePresence>

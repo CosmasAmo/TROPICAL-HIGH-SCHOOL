@@ -87,7 +87,7 @@ export default function NewsArticle() {
     publisher: {
       '@type': 'EducationalOrganization',
       name: 'Tropical High School',
-      logo: { '@type': 'ImageObject', url: absoluteUrl('/favicon.svg') },
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/school-badge.png') },
     },
     mainEntityOfPage: shareUrl,
     articleSection: article.category?.name || 'News',

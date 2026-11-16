@@ -11,6 +11,15 @@ import { EmptyState, ErrorState } from '../components/common/Loading';
 import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
+import { SITE_IMAGES } from '../lib/siteImages';
+
+const FACILITY_DEFAULT_IMAGES = {
+  classrooms: SITE_IMAGES.classroomStudy,
+  'computer-laboratory': SITE_IMAGES.computerLab,
+  'science-laboratory': SITE_IMAGES.scienceFlame,
+  library: SITE_IMAGES.classroomRevision,
+  'day-and-boarding-sections': SITE_IMAGES.campusWalkway,
+};
 
 function FacilitySkeleton() {
   return (
@@ -32,11 +41,13 @@ function FacilitySkeleton() {
 }
 
 function FacilityCard({ facility, index }) {
+  const displayImage = facility.imageUrl || FACILITY_DEFAULT_IMAGES[facility.slug];
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-4xl border border-forest-900/10 bg-white shadow-soft transition duration-500 ease-editorial hover:-translate-y-1 hover:border-forest-700/20 hover:shadow-lift">
-      {facility.imageUrl ? (
+      {displayImage ? (
         <SmartImage
-          src={facility.imageUrl}
+          src={displayImage}
           alt={facility.imageAlt || facility.title}
           className="aspect-[16/10] w-full"
           imgClassName="transition duration-700 ease-editorial group-hover:scale-[1.04]"
@@ -108,7 +119,7 @@ export default function Facilities() {
         title="Facilities — Classrooms, Laboratories, Library and Boarding"
         description="Explore the learning environment at Tropical High School, Idudi: classrooms, a computer laboratory with internet access, a science laboratory, a library and day and boarding sections."
         path="/facilities"
-        image="/uploads/school/campus-6.webp"
+        image={SITE_IMAGES.campusWalkway}
       />
 
       <PageHero
@@ -118,8 +129,8 @@ export default function Facilities() {
           page.intro ||
           'Tropical High School’s learning environment includes the classrooms, laboratories, library and boarding facilities that support day-to-day school life.'
         }
-        imageUrl="/uploads/school/campus-6.webp"
-        imageAlt="Practical learning at Tropical High School"
+        imageUrl={SITE_IMAGES.campusWalkway}
+        imageAlt="Tropical High School campus grounds in Idudi"
         breadcrumbs={[{ label: 'Facilities' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -188,8 +199,8 @@ export default function Facilities() {
         <div className="container-page grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
           <Reveal className="relative">
             <SmartImage
-              src="/uploads/school/campus-3.webp"
-              alt="A school moment at Tropical High School"
+              src={SITE_IMAGES.scienceFlame}
+              alt="Practical learning and science equipment at Tropical High School"
               className="aspect-[4/5] rounded-[7rem_2rem_2rem_2rem] shadow-lift"
             />
             <div className="absolute -bottom-6 -right-3 max-w-[16rem] rounded-3xl border border-forest-900/10 bg-cream p-5 shadow-lift sm:-right-6">

@@ -48,8 +48,8 @@ npm start
 
 An initial super administrator account has been seeded into the database:
 
-- **Portal URL**: `http://localhost:5173/admin/login` (or `/login`)
-- **Email**: `admin@tropicalhighschool.ug`
+- **Portal URL**: `https://tropicalhighschoolidudi.ac.ug/admin/login` (or `/login`)
+- **Email**: `admin@tropicalhighschoolidudi.ac.ug`
 - **Password**: `Tropical@2026`
 - **One-time Setup Token**: `8dcf1a631e0a0a45f461a64c85aff7f2` (for `/admin/setup` if ever resetting)
 

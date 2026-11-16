@@ -20,17 +20,17 @@ const settings = [
     tagline: 'Where dreams are made real',
     description:
       'Tropical High School is a mixed day and boarding secondary school in Idudi, Bugweri District, Eastern Uganda. Founded in 2016, the school offers O-Level, A-Level and UVTAB vocational programmes.',
-    logo_url: '',
-    logo_alt: 'Tropical High School wordmark',
+    logo_url: '/school-badge.png',
+    logo_alt: 'Tropical High School badge',
   }),
   setting('home_hero', 'homepage', {
-    eyebrow: 'Idudi, Bugweri District • Eastern Uganda',
-    headline: 'A firm foundation for a purposeful future.',
-    headline_accent: 'Where dreams are made real.',
+    eyebrow: 'Idudi · Bugweri District',
+    headline: 'Where dreams are made real.',
+    headline_accent: 'A firm foundation for a purposeful future.',
     intro:
       'Tropical High School is a mixed day and boarding secondary school offering O-Level, A-Level and practical vocational programmes in the heart of Bugweri District, Eastern Uganda.',
-    image_url: '/uploads/school/hero.webp',
-    image_alt: 'Tropical High School campus and school community in Idudi, Bugweri District',
+    image_url: '/uploads/school/gate-assembly.webp',
+    image_alt: 'Tropical High School students at the main entrance in Idudi, Bugweri District',
     primary_label: 'Start an admission enquiry',
     primary_link: '/admissions',
     secondary_label: 'Discover our school',
@@ -53,8 +53,8 @@ const settings = [
       'We are a school where learners are encouraged to explore their talents, learn relevant life skills and build a strong foundation for their future. Our community is committed to a safe, stimulating and exciting learning environment in which children feel inspired and confident that their ideas and opinions are valued.',
     quote: 'In God We Trust',
     signature: 'School Administration',
-    image_url: '/uploads/school/campus-2.webp',
-    image_alt: 'Tropical High School community',
+    image_url: '/uploads/school/campus-walkway.webp',
+    image_alt: 'Tropical High School campus walkway',
   }),
   setting('home_about', 'homepage', {
     eyebrow: 'About Tropical High School',
@@ -63,8 +63,8 @@ const settings = [
       'Founded in 2016 by Mr. Kato Moses and Mr. Kisame Moses, Tropical High School set out to produce morally upright, academically sound, God-fearing and self-reliant global citizens.',
     body:
       'From our home in Idudi, Bugweri District, we bring together a broad-based secondary curriculum, a lively co-curricular programme and practical vocational skills. Our learners are encouraged to think for themselves, to work with their hands, and to carry themselves with discipline and confidence.',
-    image_url: '/uploads/school/campus-1.webp',
-    image_alt: 'Tropical High School campus in Idudi, Bugweri District',
+    image_url: '/uploads/school/olevel-lineup.webp',
+    image_alt: 'Tropical High School student community in Idudi',
     cta_label: 'Read our story',
     values: [
       { title: 'Respect for one another', description: 'A school community built on dignity, consideration and mutual respect.' },
@@ -119,7 +119,7 @@ const settings = [
     primary_link: '/admissions',
     secondary_label: 'Talk to the school',
     secondary_link: '/contact',
-    image_url: '/uploads/school/campus-4.webp',
+    image_url: '/uploads/school/olevel-girls-walk.webp',
   }),
   setting('contact_details', 'contact', {
     address: 'Idudi, Bugweri District',
@@ -155,7 +155,7 @@ const settings = [
       'Tropical High School, Idudi, is a mixed day and boarding secondary school in Bugweri District, Eastern Uganda, offering O-Level, A-Level and UVTAB vocational programmes.',
     keywords:
       'Tropical High School, Tropical High School Idudi, secondary school Bugweri, O Level Uganda, A Level Uganda, boarding school Eastern Uganda, UVTAB vocational training, UNEB centre U3834, day and boarding school Uganda',
-    og_image: '/uploads/school/hero.webp',
+    og_image: '/uploads/school/gate-assembly.webp',
   }),
   setting('about_page', 'about', {
     eyebrow: 'About the school',
@@ -285,7 +285,7 @@ const profile = {
   ]),
   leadership_note:
     'Tropical High School is led from its campus in Idudi, Bugweri District. For matters concerning admissions, academics or school administration, please contact the school office.',
-  logo_url: '',
+  logo_url: '/school-badge.png',
 };
 
 const coreValues = [
@@ -311,8 +311,8 @@ const programmes = [
       'Progression towards UCE',
     ],
     duration: 'Four years (S1–S4)',
-    image_url: '/uploads/school/campus-3.webp',
-    image_alt: 'Tropical High School campus',
+    image_url: '/uploads/school/olevel-students.webp',
+    image_alt: 'Tropical High School O-Level students in their green uniform',
     position: 1,
   },
   {
@@ -331,8 +331,8 @@ const programmes = [
       'Leadership by example within the school',
     ],
     duration: 'Two years (S5–S6)',
-    image_url: '/uploads/school/campus-5.webp',
-    image_alt: 'Tropical High School learning environment',
+    image_url: '/uploads/school/alevel-class-photo.webp',
+    image_alt: 'Tropical High School Advanced Level students in their navy blue uniform',
     position: 2,
   },
   {
@@ -352,7 +352,7 @@ const programmes = [
     ],
     duration: 'Delivered alongside secondary studies',
     image_url: '/uploads/school/campus-6.webp',
-    image_alt: 'Practical learning at Tropical High School',
+    image_alt: 'Students receiving practical vocational training at Tropical High School workshops',
     position: 3,
   },
   {
@@ -371,8 +371,8 @@ const programmes = [
       'Inter-house competition and district/national participation',
     ],
     duration: 'Throughout the school year',
-    image_url: '/uploads/school/campus-4.webp',
-    image_alt: 'Co-curricular life at Tropical High School',
+    image_url: '/uploads/school/sports-team-lineup.webp',
+    image_alt: 'Tropical High School football team and co-curricular talent',
     position: 4,
   },
 ];
@@ -459,7 +459,7 @@ const news = [
       'The official Tropical High School website is now live, bringing school information, admissions and news together in one place.',
     content:
       'Tropical High School is pleased to present its new official website. The site brings together information about the school, our academic programmes, admissions, school life and facilities in one place.\n\nVisitors can now learn about our O-Level, A-Level and UVTAB vocational programmes, explore the school’s history and values, and send an admission or general enquiry directly to the school office.\n\nThe website will continue to grow as the school publishes news, events and photographs. Parents, students, alumni and partners are welcome to get in touch through the contact page.',
-    cover: '/uploads/school/campus-1.webp',
+    cover: '/uploads/school/gate-assembly.webp',
     author: 'School Administration',
     featured: 1,
     daysAgo: 2,
@@ -472,7 +472,7 @@ const news = [
       'Families can now send admission enquiries online for Senior One to Senior Six, in the day and boarding sections.',
     content:
       'Tropical High School welcomes admission enquiries for O-Level (S1–S4) and A-Level (S5–S6), in both the day and boarding sections.\n\nFamilies can complete the admission enquiry form on this website and attach a recent report card. For S1 entry, a PLE result slip is requested; for S5 entry, a UCE result slip is requested. A recommendation letter may also be attached where available.\n\nThe school office will contact families to discuss the application and any further requirements. Intake and reporting dates are announced by the school office, so please contact the school for the current admission calendar.',
-    cover: '/uploads/school/campus-2.webp',
+    cover: '/uploads/school/olevel-students.webp',
     author: 'School Administration',
     featured: 1,
     daysAgo: 5,
@@ -501,13 +501,52 @@ const galleryCategories = [
 ];
 
 const galleryImages = [
-  ['Tropical High School campus', 'campus-1', 'A view of school life at Tropical High School, Idudi.'],
-  ['Tropical High School community', 'campus-2', 'Members of the Tropical High School community.'],
-  ['Learning at Tropical High School', 'campus-3', 'A school moment at Tropical High School.'],
-  ['Life at Tropical High School', 'campus-4', 'Students and staff at Tropical High School.'],
-  ['Tropical High School grounds', 'campus-5', 'The school environment at Tropical High School.'],
-  ['Tropical High School activities', 'campus-6', 'An activity at Tropical High School.'],
-  ['Tropical High School', 'hero', 'Tropical High School, Idudi, Bugweri District.'],
+  // School Life
+  ['School Assembly at Main Gate', 'gate-assembly', 'Students gathered at the main school gate in Idudi.', 'school-life'],
+  ['Campus Walkway and Blocks', 'campus-walkway', 'Learners moving between classrooms and administration blocks.', 'school-life'],
+  ['O-Level Girls Campus Walk', 'olevel-girls-walk', 'Lower secondary students walking in their green school skirts.', 'school-life'],
+  ['Courtyard Gathering', 'olevel-girls-courtyard', 'Students enjoying break time in the central school courtyard.', 'school-life'],
+  ['School Compound Moments', 'olevel-girls-campus', 'Students on campus grounds at Tropical High School.', 'school-life'],
+  ['Student Friendship & Community', 'olevel-girls-group', 'Learners sharing a moment outside classes.', 'school-life'],
+  ['Students Seated Outdoors', 'olevel-girls-seated', 'Students relaxing under the shade on the school compound.', 'school-life'],
+  ['A-Level Students Gate Assembly', 'alevel-walk-gate', 'Upper secondary learners in navy blue uniforms at the school gate.', 'school-life'],
+  ['Advanced Level Students Walk', 'alevel-walk-2', 'A-Level students walking together in navy blue skirts and trousers.', 'school-life'],
+  ['Campus Life in Bugweri', 'alevel-walk-3', 'Daily life and movement across Tropical High School campus.', 'school-life'],
+  ['Safeguarding and Wellbeing Club', 'safeguarding-club', 'Members of the student safeguarding and child protection initiative.', 'school-life'],
+
+  // Academics (Green = O-Level, Navy Blue = A-Level, Science Labs, Classrooms)
+  ['O-Level Student Body (Green Uniforms)', 'olevel-students', 'Senior One to Senior Four students in their green sweaters and skirts/trousers.', 'academics'],
+  ['O-Level Cohort Assembly', 'olevel-lineup', 'Lower secondary learners lined up for morning academic briefing.', 'academics'],
+  ['A-Level Candidates Cohort (Navy Blue Uniforms)', 'alevel-class-photo', 'Senior Five and Senior Six students in their official navy blue uniforms.', 'academics'],
+  ['A-Level Science & Arts Candidates', 'alevel-group-2', 'Upper secondary candidates ready for national examinations.', 'academics'],
+  ['Advanced Level Student Cohort', 'alevel-group-4', 'Senior secondary students preparing for university pathways.', 'academics'],
+  ['Chemistry Laboratory Practical', 'science-practical-1', 'Students conducting volumetric analysis and chemical titration in the laboratory.', 'academics'],
+  ['Science Practical Experimentation', 'science-practical-2', 'Hands-on laboratory session under teacher supervision.', 'academics'],
+  ['Apparatus Setup in Science Lab', 'science-practical-3', 'Learners measuring reagents with burettes and pipettes.', 'academics'],
+  ['Chemistry Practical Observations', 'science-practical-4', 'Recording experimental observations during science practicals.', 'academics'],
+  ['Titration Experiment in Action', 'science-practical-5', 'Students examining endpoint color changes in conical flasks.', 'academics'],
+  ['Burner & Flame Chemistry Practical', 'science-practical-flame', 'Hands-on flame tests and heating experiments in the science laboratory.', 'academics'],
+  ['Classroom Study and Note-Taking', 'classroom-study', 'Students engaged in active learning and textbook research.', 'academics'],
+  ['Interactive Classroom Learning', 'classroom-smile', 'Engaged learners in a supportive, student-centred classroom.', 'academics'],
+  ['Peer Discussion and Revision', 'classroom-revision', 'Students working through past papers and group questions.', 'academics'],
+  ['Senior Secondary Lesson', 'classroom-group-1', 'Classroom instruction in progress across science and arts subjects.', 'academics'],
+
+  // Sports
+  ['Tropical High School Football Team Lineup', 'sports-team-lineup', 'School football team in their official blue and white match kits.', 'sports'],
+  ['Team Huddle & Match Preparation', 'sports-huddle', 'Players and coaches strategizing before an inter-school match.', 'sports'],
+  ['Sports Squad on Campus Grounds', 'sports-team-seated', 'Football squad seated together in front of the school administration.', 'sports'],
+  ['Match Day Squad', 'sports-squad', 'Co-curricular sports participants on the sports field.', 'sports'],
+  ['Raising the Match Ball', 'sports-ball', 'Team captains and players celebrating sportsmanship with the match ball.', 'sports'],
+  ['Championship Celebration', 'sports-celebration', 'Tropical High School players celebrating a hard-won victory.', 'sports'],
+
+  // Events
+  ['Annual School Leavers Banquet', 'school-dinner', 'Students, prefects and patrons celebrating at the annual school dinner.', 'events'],
+
+  // Facilities
+  ['Computer Laboratory & Internet Suite', 'campus-1', 'Equipped computer lab with desktop terminals and internet access.', 'facilities'],
+  ['Fashion & Design Vocational Workshop', 'campus-6', 'Students training on sewing machines in the UVTAB vocational workshop.', 'facilities'],
+  ['Campus Walkway & Blocks', 'campus-walkway', 'School buildings and spacious grounds in Idudi, Bugweri District.', 'facilities'],
+  ['Science Practical Laboratory', 'science-practical-6', 'Dedicated science facility equipped for UNEB practical examinations.', 'facilities'],
 ];
 
 const facilities = [
@@ -519,6 +558,8 @@ const facilities = [
       'Tropical High School provides adequate classrooms for its learners. Classrooms support daily lessons across O-Level and A-Level and give teachers and students a consistent space for teaching, discussion and group work.',
     features: JSON.stringify(['Adequate learning space', 'Used across O-Level and A-Level', 'Supports group and project work']),
     icon: 'School',
+    imageUrl: '/uploads/school/classroom-study.webp',
+    imageAlt: 'Tropical High School classrooms and active learning spaces',
     position: 1,
   },
   {
@@ -529,6 +570,8 @@ const facilities = [
       'The school’s computer laboratory has internet access and supports Computer Application within the UVTAB programme as well as the wider use of technology in learning. It gives learners practical exposure to the tools they will meet in further study and work.',
     features: JSON.stringify(['Computer laboratory', 'Internet access', 'Supports Computer Application', 'Practical digital skills']),
     icon: 'Monitor',
+    imageUrl: '/uploads/school/campus-1.webp',
+    imageAlt: 'Equipped computer laboratory with desktop terminals and internet connectivity',
     position: 2,
   },
   {
@@ -539,6 +582,8 @@ const facilities = [
       'Tropical High School’s science laboratory is equipped with the necessary equipment for practical work. It supports science teaching at O-Level and A-Level and helps learners connect classroom theory with observation and experiment.',
     features: JSON.stringify(['Practical science equipment', 'Supports O-Level and A-Level science', 'Theory connected to practice']),
     icon: 'FlaskConical',
+    imageUrl: '/uploads/school/science-practical-flame.webp',
+    imageAlt: 'Science laboratory with reagents, glassware and practical examination apparatus',
     position: 3,
   },
   {
@@ -549,6 +594,8 @@ const facilities = [
       'The school library is organised to encourage reading, research and independent study. It complements classroom teaching and gives learners a quiet place to explore subjects beyond the lesson plan.',
     features: JSON.stringify(['Organised library', 'Supports research', 'Encourages independent reading', 'A quiet study environment']),
     icon: 'BookOpen',
+    imageUrl: '/uploads/school/classroom-revision.webp',
+    imageAlt: 'School library and study space for research and revision',
     position: 4,
   },
   {
@@ -559,6 +606,8 @@ const facilities = [
       'Tropical High School is a mixed day and boarding school. The day section serves learners from the surrounding community, while the boarding section supports learners who study away from home. Both sections share the same academic programme and school values.',
     features: JSON.stringify(['Day section', 'Boarding section', 'Mixed boys and girls', 'Shared academic programme']),
     icon: 'BedDouble',
+    imageUrl: '/uploads/school/campus-walkway.webp',
+    imageAlt: 'Spacious boarding and day school environment in Idudi',
     position: 5,
   },
 ];
@@ -747,19 +796,21 @@ async function seedGallery(connection) {
   }
 
   const [imageRows] = await connection.execute('SELECT COUNT(*) AS count FROM gallery_images');
-  if (Number(imageRows[0].count) === 0) {
-    const schoolLifeId = categoryIds['school-life'];
+  if (Number(imageRows[0].count) <= 7) {
+    await connection.execute(`DELETE FROM gallery_images WHERE url IN ('/uploads/school/hero.webp')`);
     for (let i = 0; i < galleryImages.length; i += 1) {
-      const [title, file, caption] = galleryImages[i];
+      const [title, file, caption, catSlug] = galleryImages[i];
+      const categoryId = categoryIds[catSlug] || categoryIds['school-life'];
+      const url = `/uploads/school/${file}.webp`;
       await connection.execute(
-        `INSERT INTO gallery_images (category_id, title, alt_text, caption, url, width, height, position)
-         VALUES (?, ?, ?, ?, ?, 1600, 1067, ?)`,
+        `INSERT INTO gallery_images (category_id, title, alt_text, caption, url, width, height, position, is_published)
+         VALUES (?, ?, ?, ?, ?, 1600, 1067, ?, 1)`,
         [
-          schoolLifeId,
+          categoryId,
           title,
           `${title} — Tropical High School, Idudi, Bugweri District`,
           caption,
-          `/uploads/school/${file}.webp`,
+          url,
           i + 1,
         ],
       );
@@ -770,9 +821,9 @@ async function seedGallery(connection) {
 async function seedFacilities(connection) {
   for (const facility of facilities) {
     await connection.execute(
-      `INSERT INTO facilities (title, slug, summary, description, features, icon, position)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE title = VALUES(title)`,
+      `INSERT INTO facilities (title, slug, summary, description, features, icon, image_url, image_alt, position)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE title = VALUES(title), image_url = VALUES(image_url), image_alt = VALUES(image_alt)`,
       [
         facility.title,
         facility.slug,
@@ -780,6 +831,8 @@ async function seedFacilities(connection) {
         facility.description,
         facility.features,
         facility.icon,
+        facility.imageUrl,
+        facility.imageAlt,
         facility.position,
       ],
     );
@@ -806,7 +859,7 @@ async function seedEvents(connection) {
       starts_at: addDays(now, 14, 9),
       ends_at: addDays(now, 14, 16),
       location: 'Tropical High School Main Hall, Idudi',
-      cover_image_url: '/uploads/school/campus-2.webp',
+      cover_image_url: '/uploads/school/campus-walkway.webp',
       is_featured: 1,
       is_published: 1,
     },
@@ -818,7 +871,7 @@ async function seedEvents(connection) {
       starts_at: addDays(now, 28, 10),
       ends_at: addDays(now, 28, 17),
       location: 'Tropical High School Campus Grounds, Idudi',
-      cover_image_url: '/uploads/school/campus-4.webp',
+      cover_image_url: '/uploads/school/school-dinner.webp',
       is_featured: 1,
       is_published: 1,
     },
@@ -830,7 +883,7 @@ async function seedEvents(connection) {
       starts_at: addDays(now, 45, 9),
       ends_at: addDays(now, 45, 13),
       location: 'School Assembly Hall, Idudi',
-      cover_image_url: '/uploads/school/campus-3.webp',
+      cover_image_url: '/uploads/school/alevel-class-photo.webp',
       is_featured: 0,
       is_published: 1,
     },

@@ -27,9 +27,13 @@ function resolveInsideRoot(relativePath) {
 }
 
 export async function ensureUploadDirs() {
-  await fs.mkdir(root, { recursive: true });
-  for (const folder of ['school', 'news', 'gallery', 'facilities', 'programmes', 'brand', 'applications']) {
-    await fs.mkdir(path.join(root, folder), { recursive: true });
+  try {
+    await fs.mkdir(root, { recursive: true });
+    for (const folder of ['school', 'news', 'gallery', 'facilities', 'programmes', 'brand', 'applications']) {
+      await fs.mkdir(path.join(root, folder), { recursive: true });
+    }
+  } catch (err) {
+    console.warn(`[storage] Notice on upload directory (${root}): ${err.message}`);
   }
 }
 

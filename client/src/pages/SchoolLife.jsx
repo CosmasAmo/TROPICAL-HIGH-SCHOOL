@@ -24,6 +24,7 @@ import GalleryLightbox from '../components/public/GalleryLightbox';
 import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
+import { SITE_IMAGES } from '../lib/siteImages';
 
 const ACTIVITIES = [
   {
@@ -88,7 +89,7 @@ export default function SchoolLife() {
         title="School Life — Activities, Sport and Talent"
         description="School life at Tropical High School, Idudi: music, dance and drama, debate, public speaking, poetry, news reading, football, netball, volleyball, chess and inter-house competition."
         path="/school-life"
-        image="/uploads/school/campus-4.webp"
+        image={SITE_IMAGES.sportsCelebration}
       />
 
       <PageHero
@@ -98,8 +99,8 @@ export default function SchoolLife() {
           page.intro ||
           'At Tropical High School, the school day is only part of the story. Co-curricular activities, sport, competition and shared school traditions help learners discover what they are capable of.'
         }
-        imageUrl="/uploads/school/campus-4.webp"
-        imageAlt="Students and staff at Tropical High School"
+        imageUrl={SITE_IMAGES.sportsCelebration}
+        imageAlt="Students and staff at Tropical High School celebrating sports achievements"
         breadcrumbs={[{ label: 'School life' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -120,14 +121,14 @@ export default function SchoolLife() {
           <Reveal className="relative">
             <div className="grid grid-cols-2 gap-4">
               <SmartImage
-                src="/uploads/school/campus-3.webp"
-                alt="A school moment at Tropical High School"
+                src={SITE_IMAGES.sportsHuddle}
+                alt="Tropical High School sports team huddle"
                 className="aspect-[3/4] rounded-[6rem_2rem_2rem_2rem] shadow-soft"
               />
               <div className="mt-10 grid gap-4">
                 <SmartImage
-                  src="/uploads/school/campus-6.webp"
-                  alt="An activity at Tropical High School"
+                  src={SITE_IMAGES.safeguardingClub}
+                  alt="Student clubs and co-curricular activities at Tropical High School"
                   className="aspect-square rounded-[2rem_2rem_6rem_2rem] shadow-soft"
                 />
                 <div className="rounded-3xl bg-gold-50 p-5">
@@ -197,6 +198,34 @@ export default function SchoolLife() {
                 </article>
               </Reveal>
             ))}
+          </div>
+
+          {/* Tropical High School Sports Showcase Strip */}
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="overflow-hidden rounded-3xl border border-forest-900/10 shadow-soft">
+              <SmartImage
+                src={SITE_IMAGES.sportsLineup}
+                alt="Tropical High School football team lineup"
+                className="aspect-[16/10] w-full"
+                imgClassName="transition duration-700 ease-editorial hover:scale-105"
+              />
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-forest-900/10 shadow-soft">
+              <SmartImage
+                src={SITE_IMAGES.sportsBall}
+                alt="Tropical High School sports ball raising celebration"
+                className="aspect-[16/10] w-full"
+                imgClassName="transition duration-700 ease-editorial hover:scale-105"
+              />
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-forest-900/10 shadow-soft">
+              <SmartImage
+                src={SITE_IMAGES.sportsSeated}
+                alt="Tropical High School sports squad on campus grounds"
+                className="aspect-[16/10] w-full"
+                imgClassName="transition duration-700 ease-editorial hover:scale-105"
+              />
+            </div>
           </div>
         </div>
       </section>

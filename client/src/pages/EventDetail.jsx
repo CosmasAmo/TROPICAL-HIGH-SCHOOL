@@ -53,7 +53,7 @@ function downloadCalendar(event) {
     'PRODID:-//Tropical High School//Events//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:ths-event-${event.id}@tropicalhighschool`,
+    `UID:ths-event-${event.id}@tropicalhighschoolidudi.ac.ug`,
     `DTSTAMP:${toIcsDate(new Date())}`,
     `DTSTART:${toIcsDate(start)}`,
     `DTEND:${toIcsDate(end)}`,

@@ -344,27 +344,45 @@ router.get(
     const folders = req.query.folder && ALLOWED_FOLDERS.has(String(req.query.folder))
       ? [String(req.query.folder)]
       : [...ALLOWED_FOLDERS];
+
+    const candidateRoots = [
+      env.storage.uploadDir,
+      path.resolve(env.serverRoot, 'uploads'),
+      path.resolve(process.cwd(), 'server/uploads'),
+      path.resolve(process.cwd(), 'uploads'),
+      path.resolve(process.cwd(), 'client/dist/uploads'),
+    ].filter(Boolean);
+
+    const seenKeys = new Set();
     const files = [];
 
     for (const folder of folders) {
-      const directory = path.join(env.storage.uploadDir, folder);
-      let entries = [];
-      try {
-        entries = await fs.readdir(directory, { withFileTypes: true });
-      } catch {
-        continue;
-      }
-      for (const entry of entries) {
-        if (!entry.isFile()) continue;
-        if (!/\.(jpe?g|png|webp|avif)$/i.test(entry.name)) continue;
-        const stat = await fs.stat(path.join(directory, entry.name));
-        files.push({
-          name: entry.name,
-          folder,
-          url: `${env.storage.uploadUrlPath}/${folder}/${entry.name}`,
-          size: stat.size,
-          modifiedAt: stat.mtime,
-        });
+      for (const root of candidateRoots) {
+        const directory = path.join(root, folder);
+        let entries = [];
+        try {
+          entries = await fs.readdir(directory, { withFileTypes: true });
+        } catch {
+          continue;
+        }
+        for (const entry of entries) {
+          if (!entry.isFile()) continue;
+          if (!/\.(jpe?g|png|webp|avif)$/i.test(entry.name)) continue;
+          const key = `${folder}/${entry.name}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+
+          try {
+            const stat = await fs.stat(path.join(directory, entry.name));
+            files.push({
+              name: entry.name,
+              folder,
+              url: `${env.storage.uploadUrlPath}/${folder}/${entry.name}`,
+              size: stat.size,
+              modifiedAt: stat.mtime,
+            });
+          } catch {}
+        }
       }
     }
 

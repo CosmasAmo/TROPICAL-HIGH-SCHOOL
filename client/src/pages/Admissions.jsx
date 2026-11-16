@@ -21,6 +21,7 @@ import AdmissionForm from '../components/public/AdmissionForm';
 import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
+import { SITE_IMAGES } from '../lib/siteImages';
 
 const FACTS = [
   {
@@ -79,7 +80,7 @@ export default function Admissions() {
         title="Admissions — O-Level and A-Level"
         description="Admissions at Tropical High School, Idudi: boys and girls are admitted into O-Level (S1–S4) and A-Level (S5–S6), day and boarding. Start an online admission enquiry with the school office."
         path="/admissions"
-        image="/uploads/school/campus-2.webp"
+        image={SITE_IMAGES.gate}
       />
 
       <PageHero
@@ -89,8 +90,8 @@ export default function Admissions() {
           page.intro ||
           'Tropical High School admits boys and girls into O-Level (S1–S4) and A-Level (S5–S6), in both the day and boarding sections. The admission process begins with an enquiry to the school office.'
         }
-        imageUrl="/uploads/school/campus-2.webp"
-        imageAlt="Tropical High School community in Idudi, Bugweri District"
+        imageUrl={SITE_IMAGES.gate}
+        imageAlt="Tropical High School campus gates and student assembly in Idudi, Bugweri District"
         breadcrumbs={[{ label: 'Admissions' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

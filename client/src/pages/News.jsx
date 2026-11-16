@@ -11,6 +11,7 @@ import NewsCard from '../components/public/NewsCard';
 import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData, useDebouncedValue } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
+import { SITE_IMAGES } from '../lib/siteImages';
 import { cn, formatDate, pluralize } from '../lib/utils';
 
 function FeaturedArticle({ article }) {
@@ -167,7 +168,7 @@ export default function News() {
         title="News and Announcements"
         description="News, announcements and academic updates from Tropical High School, Idudi, Bugweri District. Read the latest stories from the school community."
         path="/news"
-        image="/uploads/school/campus-1.webp"
+        image={SITE_IMAGES.campusWalkway}
       />
 
       <PageHero
@@ -177,7 +178,7 @@ export default function News() {
           page.intro ||
           'Announcements, academic updates and news from the school community. School events and key dates will appear here as they are published.'
         }
-        imageUrl="/uploads/school/campus-1.webp"
+        imageUrl={SITE_IMAGES.campusWalkway}
         imageAlt="Tropical High School campus in Idudi, Bugweri District"
         breadcrumbs={[{ label: 'News' }]}
       >

@@ -1,11 +1,24 @@
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const serverRoot = path.resolve(__dirname, '../..');
+const projectRoot = path.resolve(serverRoot, '..');
 
-dotenv.config({ path: path.join(serverRoot, '.env') });
+// Check both server/.env and root .env for deployment flexibility
+const serverEnvPath = path.join(serverRoot, '.env');
+const projectEnvPath = path.join(projectRoot, '.env');
+
+if (fs.existsSync(serverEnvPath)) {
+  dotenv.config({ path: serverEnvPath });
+} else if (fs.existsSync(projectEnvPath)) {
+  dotenv.config({ path: projectEnvPath });
+} else {
+  // If neither exists, attempt default dotenv load
+  dotenv.config({ path: serverEnvPath });
+}
 
 const bool = (value, fallback = false) => {
   if (value === undefined || value === null || value === '') return fallback;
@@ -31,12 +44,12 @@ export const env = {
   nodeEnv,
   isProduction: nodeEnv === 'production',
   port: num(process.env.PORT, 5000),
-  clientOrigins: (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+  clientOrigins: (process.env.CLIENT_ORIGIN || 'https://tropicalhighschoolidudi.ac.ug,https://www.tropicalhighschoolidudi.ac.ug,http://localhost:5173')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
-  publicSiteUrl: (process.env.PUBLIC_SITE_URL || 'http://localhost:5173').replace(/\/$/, ''),
-  apiPublicUrl: (process.env.API_PUBLIC_URL || '').replace(/\/$/, ''),
+  publicSiteUrl: (process.env.PUBLIC_SITE_URL || 'https://tropicalhighschoolidudi.ac.ug').replace(/\/$/, ''),
+  apiPublicUrl: (process.env.API_PUBLIC_URL || 'https://tropicalhighschoolidudi.ac.ug/api').replace(/\/$/, ''),
   trustProxy: num(process.env.TRUST_PROXY, 1),
 
   db: {

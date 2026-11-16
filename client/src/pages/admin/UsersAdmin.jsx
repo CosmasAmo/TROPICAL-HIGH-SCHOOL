@@ -270,7 +270,7 @@ export default function UsersAdmin() {
               value={form.email}
               onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
               className="admin-input"
-              placeholder="admin@tropicalhighschool.ug"
+              placeholder="admin@tropicalhighschoolidudi.ac.ug"
               required
             />
           </FormField>

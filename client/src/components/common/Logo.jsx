@@ -1,23 +1,27 @@
 import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import { useSettings } from '../../contexts/SettingsContext';
+import { SCHOOL_BADGE } from '../../lib/siteImages';
 
 export default function Logo({ light = false, compact = false, className, to = '/' }) {
   const { profile } = useSettings();
   const name = profile?.name || 'Tropical High School';
   const shortName = profile?.shortName || 'THS';
-  const logoUrl = profile?.logoUrl;
+  // Official school badge is the default logo; admins can override it in School Profile.
+  const logoUrl = profile?.logoUrl || SCHOOL_BADGE;
 
   return (
     <Link to={to} className={cn('group inline-flex items-center gap-3', className)} aria-label={`${name} home`}>
       {logoUrl ? (
-        <img
-          src={logoUrl}
-          alt={`${name} badge`}
-          className="h-11 w-11 rounded-full object-contain"
-          width="44"
-          height="44"
-        />
+        <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1 shadow-sm ring-1 ring-forest-900/10 transition duration-500 ease-editorial group-hover:-rotate-3">
+          <img
+            src={logoUrl}
+            alt={`${name} badge`}
+            className="h-full w-full object-contain"
+            width="48"
+            height="48"
+          />
+        </span>
       ) : (
         <span
           className={cn(

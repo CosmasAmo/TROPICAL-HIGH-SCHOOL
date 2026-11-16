@@ -28,7 +28,7 @@ export default function About() {
         title="About Our School"
         description="Learn about Tropical High School, Idudi: founded in 2016 by Mr. Kato Moses and Mr. Kisame Moses, a mixed day and boarding secondary school in Bugweri District offering O-Level, A-Level and UVTAB vocational programmes."
         path="/about"
-        image="/uploads/school/campus-1.webp"
+        image="/uploads/school/campus-walkway.webp"
       />
 
       <PageHero
@@ -38,7 +38,7 @@ export default function About() {
           page.intro ||
           'Tropical High School has carved a niche for itself among the best secondary schools in Uganda. From its beginning in 2016, the school has held to a simple conviction: academic success and good character belong together.'
         }
-        imageUrl="/uploads/school/campus-1.webp"
+        imageUrl="/uploads/school/campus-walkway.webp"
         imageAlt="Tropical High School campus in Idudi, Bugweri District"
         breadcrumbs={[{ label: 'About' }]}
       />
@@ -66,8 +66,8 @@ export default function About() {
           <Reveal delay={0.12}>
             <div className="overflow-hidden rounded-4xl border border-forest-900/10 bg-white shadow-soft">
               <SmartImage
-                src="/uploads/school/campus-2.webp"
-                alt="Tropical High School community"
+                src="/uploads/school/olevel-lineup.webp"
+                alt="Tropical High School student community in Idudi"
                 className="aspect-[5/4] w-full"
               />
               <dl className="divide-y divide-forest-900/5">
@@ -170,8 +170,8 @@ export default function About() {
         <div className="container-page grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
           <Reveal className="relative">
             <SmartImage
-              src="/uploads/school/campus-3.webp"
-              alt="Learning at Tropical High School"
+              src="/uploads/school/classroom-study.webp"
+              alt="Students learning at Tropical High School"
               className="aspect-[4/5] rounded-[7rem_2rem_2rem_2rem] shadow-lift"
             />
             <div className="absolute -bottom-6 -right-3 max-w-[15rem] rounded-3xl border border-forest-900/10 bg-cream p-5 shadow-lift sm:-right-6">

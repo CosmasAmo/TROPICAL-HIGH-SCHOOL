@@ -21,6 +21,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { cn } from '../lib/utils';
+import { SITE_IMAGES, DEPARTMENT_IMAGES, getProgrammeImage, getProgrammeAlt } from '../lib/siteImages';
 
 export default function Academics() {
   const { settings } = useSettings();
@@ -45,7 +46,7 @@ export default function Academics() {
         title="Academics, O-Level, A-Level & Vocational Programmes"
         description="Explore academics at Tropical High School, Idudi: O-Level (S1–S4), A-Level (S5–S6), science and arts subjects, and UVTAB vocational programmes in Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation."
         path="/academics"
-        image="/uploads/school/campus-5.webp"
+        image={SITE_IMAGES.classroomStudy}
       />
 
       <PageHero
@@ -55,7 +56,7 @@ export default function Academics() {
           page.intro ||
           'Tropical High School offers O-Level, A-Level and vocational learning under one roof. Our academic programme is supported by a computer laboratory with internet access, a science laboratory with the necessary equipment and a well-organised library.'
         }
-        imageUrl="/uploads/school/campus-5.webp"
+        imageUrl={SITE_IMAGES.classroomStudy}
         imageAlt="Learning at Tropical High School"
         breadcrumbs={[{ label: 'Academics' }]}
       >
@@ -89,8 +90,8 @@ export default function Academics() {
           </Reveal>
           <Reveal delay={0.1} className="relative">
             <SmartImage
-              src="/uploads/school/campus-3.webp"
-              alt="A school moment at Tropical High School"
+              src={SITE_IMAGES.scienceFlame}
+              alt="Science practicals at Tropical High School laboratory"
               className="aspect-[4/5] rounded-[2rem_7rem_2rem_7rem] shadow-lift"
             />
             <div className="absolute -bottom-5 left-5 right-5 rounded-2xl border border-forest-900/10 bg-white/95 px-5 py-4 shadow-lift backdrop-blur sm:left-8 sm:right-auto sm:max-w-xs">
@@ -129,8 +130,8 @@ export default function Academics() {
                     )}
                   >
                     <SmartImage
-                      src={programme.imageUrl}
-                      alt={programme.imageAlt || programme.title}
+                      src={getProgrammeImage(programme)}
+                      alt={getProgrammeAlt(programme)}
                       className="min-h-64 w-full lg:min-h-full"
                     />
                     <div className="p-6 sm:p-8 lg:p-10">
@@ -190,36 +191,55 @@ export default function Academics() {
             intro="Our learning areas bring together subject teaching, practical work and the wider life of the school."
           />
           {data?.departments?.length ? (
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {data.departments.map((department, index) => (
-                <Reveal key={department.id} delay={index * 0.05}>
-                  <article className="flex h-full flex-col rounded-4xl border border-forest-900/10 bg-white p-6 shadow-soft">
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-50 text-forest-700">
-                      {index === 0 ? (
-                        <FlaskConical className="h-5 w-5" aria-hidden="true" />
-                      ) : index === 1 ? (
-                        <BookOpen className="h-5 w-5" aria-hidden="true" />
-                      ) : (
-                        <Wrench className="h-5 w-5" aria-hidden="true" />
-                      )}
-                    </span>
-                    <h3 className="mt-5 text-xl leading-snug">{department.name}</h3>
-                    <p className="mt-3 text-sm leading-7 text-forest-900/60">{department.description}</p>
-                    {department.subjects?.length ? (
-                      <ul className="mt-5 flex flex-wrap gap-2">
-                        {department.subjects.map((subject) => (
-                          <li
-                            key={subject.id}
-                            className="rounded-full border border-forest-900/10 bg-forest-50/60 px-3 py-1.5 text-[0.68rem] font-medium text-forest-800"
-                          >
-                            {subject.name}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </article>
-                </Reveal>
-              ))}
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {data.departments.map((department, index) => {
+                const deptImage =
+                  DEPARTMENT_IMAGES[department.slug] ||
+                  (index === 0
+                    ? SITE_IMAGES.sciencePractical
+                    : index === 1
+                      ? SITE_IMAGES.classroomStudy
+                      : SITE_IMAGES.fashionDesign);
+                return (
+                  <Reveal key={department.id} delay={index * 0.05}>
+                    <article className="group flex h-full flex-col overflow-hidden rounded-4xl border border-forest-900/10 bg-white shadow-soft transition duration-500 ease-editorial hover:-translate-y-1 hover:shadow-lift">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-forest-950">
+                        <SmartImage
+                          src={deptImage}
+                          alt={department.name}
+                          className="h-full w-full"
+                          imgClassName="transition duration-700 ease-editorial group-hover:scale-[1.04]"
+                        />
+                        <span className="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-2xl bg-forest-950/85 text-cream shadow-sm backdrop-blur-md">
+                          {index === 0 ? (
+                            <FlaskConical className="h-5 w-5" aria-hidden="true" />
+                          ) : index === 1 ? (
+                            <BookOpen className="h-5 w-5" aria-hidden="true" />
+                          ) : (
+                            <Wrench className="h-5 w-5" aria-hidden="true" />
+                          )}
+                        </span>
+                      </div>
+                      <div className="flex flex-1 flex-col p-6">
+                        <h3 className="text-xl leading-snug">{department.name}</h3>
+                        <p className="mt-3 text-sm leading-7 text-forest-900/60">{department.description}</p>
+                        {department.subjects?.length ? (
+                          <ul className="mt-5 flex flex-wrap gap-2">
+                            {department.subjects.map((subject) => (
+                              <li
+                                key={subject.id}
+                                className="rounded-full border border-forest-900/10 bg-forest-50/60 px-3 py-1.5 text-[0.68rem] font-medium text-forest-800"
+                              >
+                                {subject.name}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })}
             </div>
           ) : (
             <p className="mt-10 text-sm text-forest-900/50">Department information will be published here shortly.</p>

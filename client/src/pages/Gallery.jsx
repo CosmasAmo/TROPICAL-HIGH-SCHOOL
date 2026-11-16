@@ -12,6 +12,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { cn, pluralize } from '../lib/utils';
+import { SITE_IMAGES } from '../lib/siteImages';
 
 const TILE_RATIOS = [
   'aspect-[4/5]',
@@ -101,7 +102,7 @@ export default function Gallery() {
         title="School Gallery"
         description="Photographs from Tropical High School, Idudi, Bugweri District. Browse moments from school life, campus, events and the school community in our gallery."
         path="/gallery"
-        image="/uploads/school/campus-1.webp"
+        image={SITE_IMAGES.olevelLineup}
       />
 
       <PageHero
@@ -111,7 +112,7 @@ export default function Gallery() {
           page.intro ||
           'A growing collection of photographs from the school. Images are organised by category and can be viewed in full screen.'
         }
-        imageUrl="/uploads/school/campus-5.webp"
+        imageUrl={SITE_IMAGES.campusWalkway}
         imageAlt="Tropical High School campus, Idudi, Bugweri District"
         breadcrumbs={[{ label: 'Gallery' }]}
       >

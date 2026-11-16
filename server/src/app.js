@@ -70,6 +70,12 @@ export function createApp() {
           if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
             return callback(null, true);
           }
+          if (
+            parsed.hostname === 'tropicalhighschoolidudi.ac.ug' ||
+            parsed.hostname.endsWith('.tropicalhighschoolidudi.ac.ug')
+          ) {
+            return callback(null, true);
+          }
         } catch {}
         return callback(null, false);
       },
@@ -96,21 +102,69 @@ export function createApp() {
     app.use(morgan(env.isProduction ? 'combined' : 'dev'));
   }
 
-  // Uploaded images are public. Application documents are deliberately excluded
-  // and can only be downloaded through an authenticated admin endpoint.
+  // Resolve production client build path
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const candidateClientPaths = [
+    path.resolve(__dirname, '../../client/dist'),
+    path.resolve(process.cwd(), 'client/dist'),
+    path.resolve(process.cwd(), '../client/dist'),
+    '/home/jointacc/web/tropicalhighschoolidudi.ac.ug/nodeapp/client/dist',
+    '/home/jointacc/web/tropicalhighschoolidudi.ac.ug/public_html/client/dist',
+  ];
+  const clientDist = candidateClientPaths.find(
+    (candidate) => fs.existsSync(candidate) && fs.existsSync(path.join(candidate, 'index.html')),
+  );
+
+  const candidateUploadRoots = [
+    env.storage.uploadDir,
+    path.resolve(env.serverRoot, 'uploads'),
+    path.resolve(process.cwd(), 'server/uploads'),
+    path.resolve(process.cwd(), 'uploads'),
+    clientDist ? path.join(clientDist, 'uploads') : null,
+  ].filter(Boolean);
+
+  // Uploaded images are public. Serve static uploads across candidate roots.
   for (const folder of PUBLIC_UPLOAD_FOLDERS) {
-    app.use(
-      `/uploads/${folder}`,
-      express.static(path.join(env.storage.uploadDir, folder), {
-        maxAge: '7d',
-        fallthrough: true,
-        setHeaders(res) {
+    for (const root of candidateUploadRoots) {
+      const folderPath = path.join(root, folder);
+      if (fs.existsSync(folderPath)) {
+        app.use(
+          `/uploads/${folder}`,
+          express.static(folderPath, {
+            maxAge: '7d',
+            fallthrough: true,
+            setHeaders(res) {
+              res.set('Cross-Origin-Resource-Policy', 'cross-origin');
+              res.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=2592000');
+            },
+          }),
+        );
+      }
+    }
+  }
+
+  // Safe fallback for /uploads/*: Check all candidate roots and return clean 404 if missing (never throw 500)
+  app.get('/uploads/:folder/:file', (req, res, next) => {
+    const { folder, file } = req.params;
+    if (!PUBLIC_UPLOAD_FOLDERS.includes(folder)) {
+      return next();
+    }
+    const safeName = path.basename(file);
+    for (const root of candidateUploadRoots) {
+      const target = path.join(root, folder, safeName);
+      try {
+        if (fs.existsSync(target) && fs.statSync(target).isFile()) {
           res.set('Cross-Origin-Resource-Policy', 'cross-origin');
           res.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=2592000');
-        },
-      }),
-    );
-  }
+          return res.sendFile(target);
+        }
+      } catch {}
+    }
+    return res.status(404).json({
+      success: false,
+      message: `Image ${folder}/${safeName} not found.`,
+    });
+  });
 
   app.get('/api/health', async (req, res) => {
     try {
@@ -156,9 +210,8 @@ export function createApp() {
   });
 
   // Serve the production client build when it exists.
-  const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const clientDist = path.resolve(__dirname, '../../client/dist');
-  if (fs.existsSync(clientDist)) {
+  if (clientDist) {
+    console.log(`[static] Serving production client build from: ${clientDist}`);
     app.use(express.static(clientDist, { maxAge: '1d', index: false }));
     app.get('*', (req, res, next) => {
       if (
@@ -171,6 +224,8 @@ export function createApp() {
       }
       return res.sendFile(path.join(clientDist, 'index.html'));
     });
+  } else {
+    console.warn('[static] ⚠️ client/dist/index.html not found. Checked:', candidateClientPaths);
   }
 
   app.use(notFoundHandler);

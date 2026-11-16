@@ -10,6 +10,7 @@ import EventCard from '../components/public/EventCard';
 import { useAsyncData, useDebouncedValue } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { cn, pluralize } from '../lib/utils';
+import { SITE_IMAGES } from '../lib/siteImages';
 
 const SCOPES = [
   { value: 'upcoming', label: 'Upcoming' },
@@ -119,15 +120,15 @@ export default function Events() {
         title="School Events and Key Dates"
         description="Upcoming and past events at Tropical High School, Idudi. School dates and events are published here by the school office."
         path="/events"
-        image="/uploads/school/campus-5.webp"
+        image={SITE_IMAGES.schoolDinner}
       />
 
       <PageHero
         eyebrow="School events"
         title="Dates to look forward to."
         intro="Events, gatherings and key dates from the Tropical High School community. The school office publishes dates here as they are confirmed."
-        imageUrl="/uploads/school/campus-5.webp"
-        imageAlt="The school environment at Tropical High School"
+        imageUrl={SITE_IMAGES.schoolDinner}
+        imageAlt="Tropical High School student community event and gathering"
         breadcrumbs={[{ label: 'Events' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

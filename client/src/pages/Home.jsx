@@ -26,6 +26,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { cn } from '../lib/utils';
+import { SITE_IMAGES, getProgrammeImage, getProgrammeAlt } from '../lib/siteImages';
 
 const FALLBACK_STATS = [
   { value: '2016', label: 'Founded' },
@@ -155,7 +156,11 @@ export default function Home() {
             <div className="relative mx-auto max-w-md lg:mx-0">
               <div className="absolute -left-4 -top-4 h-full w-full rounded-[2rem_7rem_2rem_7rem] border border-gold-400/50" aria-hidden="true" />
               <SmartImage
-                src={welcome.image_url || '/uploads/school/campus-2.webp'}
+                src={
+                  welcome.image_url && !welcome.image_url.includes('campus-2')
+                    ? welcome.image_url
+                    : SITE_IMAGES.campusWalkway
+                }
                 alt={welcome.image_alt || 'Tropical High School community'}
                 className="aspect-[4/5] rounded-[2rem_7rem_2rem_7rem] shadow-lift"
               />
@@ -270,8 +275,8 @@ export default function Home() {
                   <article className="group flex h-full flex-col overflow-hidden rounded-4xl border border-forest-900/10 bg-white shadow-soft transition duration-500 ease-editorial hover:-translate-y-1 hover:shadow-lift">
                     <div className="relative overflow-hidden">
                       <SmartImage
-                        src={programme.imageUrl}
-                        alt={programme.imageAlt || programme.title}
+                        src={getProgrammeImage(programme)}
+                        alt={getProgrammeAlt(programme)}
                         className="aspect-[16/11] w-full"
                         imgClassName="transition duration-700 ease-editorial group-hover:scale-[1.04]"
                       />
@@ -384,13 +389,13 @@ export default function Home() {
           <Reveal delay={0.1} className="relative">
             <div className="grid grid-cols-2 gap-4">
               <SmartImage
-                src="/uploads/school/campus-4.webp"
-                alt="Life at Tropical High School"
+                src="/uploads/school/sports-huddle.webp"
+                alt="Co-curricular and sports at Tropical High School"
                 className="aspect-[3/4] rounded-[6rem_2rem_2rem_2rem] shadow-soft"
               />
               <div className="mt-10 grid gap-4">
                 <SmartImage
-                  src="/uploads/school/campus-5.webp"
+                  src="/uploads/school/gate-assembly.webp"
                   alt="The school environment at Tropical High School"
                   className="aspect-square rounded-[2rem_2rem_6rem_2rem] shadow-soft"
                 />
@@ -529,8 +534,12 @@ export default function Home() {
       {/* CTA */}
       <section className="relative isolate overflow-hidden bg-forest-900 text-cream">
         <SmartImage
-          src={cta.image_url || '/uploads/school/campus-4.webp'}
-          alt="Tropical High School"
+          src={
+            cta.image_url && !cta.image_url.includes('campus-4')
+              ? cta.image_url
+              : SITE_IMAGES.olevelGirlsWalk
+          }
+          alt="Tropical High School students"
           className="absolute inset-0 h-full w-full"
           imgClassName="object-cover"
         />

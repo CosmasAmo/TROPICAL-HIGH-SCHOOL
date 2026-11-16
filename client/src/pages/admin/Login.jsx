@@ -119,7 +119,7 @@ export default function Login() {
                 value={form.email}
                 onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
                 className="input"
-                placeholder="name@tropicalhighschool.ug"
+                placeholder="name@tropicalhighschoolidudi.ac.ug"
               />
             </div>
 

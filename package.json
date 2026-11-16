@@ -15,8 +15,10 @@
     "start": "cross-env NODE_ENV=production node server/src/server.js",
     "db:migrate": "npm run db:migrate --workspace server",
     "db:seed": "npm run db:seed --workspace server",
+    "db:images": "npm run db:images --workspace server",
     "db:reset": "npm run db:reset --workspace server",
-    "check": "npm run check --workspace server && npm run build --workspace client"
+    "check": "npm run check --workspace server && npm run build --workspace client",
+    "pack": "powershell -ExecutionPolicy Bypass -File ./package-deploy.ps1"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
