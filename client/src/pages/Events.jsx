@@ -7,6 +7,7 @@ import Reveal from '../components/common/Reveal';
 import Pagination from '../components/common/Pagination';
 import { EmptyState, ErrorState } from '../components/common/Loading';
 import EventCard from '../components/public/EventCard';
+import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData, useDebouncedValue } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { cn, pluralize } from '../lib/utils';
@@ -37,6 +38,8 @@ function EventSkeleton() {
 }
 
 export default function Events() {
+  const { settings } = useSettings();
+  const page = settings?.events_page || {};
   const [params, setParams] = useSearchParams();
 
   const query = params.get('q') || '';
@@ -71,8 +74,8 @@ export default function Events() {
       params: { limit: 8, page: currentPage, scope, q: query || undefined },
     });
     return {
-      events: response.data.data.events || [],
-      pagination: response.data.data.pagination || null,
+      events: response?.data?.events || [],
+      pagination: response?.data?.pagination || null,
     };
   }, [scope, query, currentPage]);
 
@@ -124,11 +127,14 @@ export default function Events() {
       />
 
       <PageHero
-        eyebrow="School events"
-        title="Dates to look forward to."
-        intro="Events, gatherings and key dates from the Tropical High School community. The school office publishes dates here as they are confirmed."
-        imageUrl={SITE_IMAGES.schoolDinner}
-        imageAlt="Tropical High School student community event and gathering"
+        eyebrow={page.eyebrow || 'School events'}
+        title={page.heading || 'Dates to look forward to.'}
+        intro={
+          page.intro ||
+          'Events, gatherings and key dates from the Tropical High School community. The school office publishes dates here as they are confirmed.'
+        }
+        imageUrl={page.hero_image || SITE_IMAGES.schoolDinner}
+        imageAlt={page.hero_image_alt || 'Tropical High School student community event and gathering'}
         breadcrumbs={[{ label: 'Events' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

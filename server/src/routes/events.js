@@ -7,6 +7,7 @@ import { eventSchema } from '../validation/schemas.js';
 import { getPagination, paginationMeta } from '../utils/pagination.js';
 import { uniqueSlug } from '../utils/slug.js';
 import { logActivity } from '../utils/activity.js';
+import { toMySqlDateTime } from '../utils/date.js';
 
 const router = express.Router();
 
@@ -61,7 +62,7 @@ router.get(
       query(`SELECT COUNT(*) AS total FROM events ${where}`, params),
     ]);
 
-    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=180');
+    res.set('Cache-Control', 'no-cache');
     res.json({
       success: true,
       data: { events: rows.map(mapEvent), scope, pagination: paginationMeta(Number(countRows[0].total), page, limit) },
@@ -111,7 +112,7 @@ router.get(
       `${baseSelect} WHERE is_published = 1 AND id <> ? ORDER BY starts_at ASC LIMIT 3`,
       [row.id],
     );
-    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=180');
+    res.set('Cache-Control', 'no-cache');
     res.json({ success: true, data: { event: mapEvent(row), related: related.map(mapEvent) } });
   }),
 );
@@ -131,8 +132,8 @@ router.post(
         slug,
         body.summary || null,
         body.description || null,
-        body.startsAt,
-        body.endsAt || null,
+        toMySqlDateTime(body.startsAt),
+        toMySqlDateTime(body.endsAt),
         body.location || null,
         body.coverImageUrl || null,
         body.isFeatured ? 1 : 0,
@@ -163,8 +164,8 @@ router.put(
         slug,
         body.summary || null,
         body.description || null,
-        body.startsAt,
-        body.endsAt || null,
+        toMySqlDateTime(body.startsAt),
+        toMySqlDateTime(body.endsAt),
         body.location || null,
         body.coverImageUrl || null,
         body.isFeatured ? 1 : 0,

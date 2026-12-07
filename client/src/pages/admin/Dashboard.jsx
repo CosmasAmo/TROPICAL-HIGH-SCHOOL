@@ -23,12 +23,12 @@ import { api } from '../../lib/api';
 import { formatDate, formatDateTime } from '../../lib/utils';
 
 const QUICK_ACTIONS = [
+  { label: 'Edit any page & photos', to: '/admin/pages', icon: Sparkles, managerOnly: true },
+  { label: 'Edit homepage slider', to: '/admin/homepage', icon: FolderOpen, managerOnly: true },
   { label: 'Write a news story', to: '/admin/news/new', icon: Newspaper, managerOnly: false },
   { label: 'Add an event', to: '/admin/events/new', icon: CalendarDays, managerOnly: false },
   { label: 'Upload gallery images', to: '/admin/gallery', icon: Images, managerOnly: false },
   { label: 'Review enquiries', to: '/admin/enquiries', icon: Inbox, managerOnly: false },
-  { label: 'Update the homepage', to: '/admin/homepage', icon: Sparkles, managerOnly: true },
-  { label: 'Site settings', to: '/admin/settings', icon: Settings, managerOnly: true },
 ];
 
 const EMPTY_STATS = {

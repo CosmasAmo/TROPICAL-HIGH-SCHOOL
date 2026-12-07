@@ -39,22 +39,22 @@ export const CLASS_LEVELS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
 
 export const ADMIN_NAV = [
   { label: 'Overview', to: '/admin', icon: 'LayoutDashboard', end: true },
-  { label: 'School profile', to: '/admin/profile', icon: 'School', manager: true },
-  { label: 'Homepage', to: '/admin/homepage', icon: 'Home', manager: true },
-  { label: 'Page copy', to: '/admin/pages', icon: 'FileText', manager: true },
+  { label: 'Edit Website Pages', to: '/admin/pages', icon: 'FileText', manager: true },
+  { label: 'Home Slider & Blocks', to: '/admin/homepage', icon: 'Home', manager: true },
+  { label: 'School Profile', to: '/admin/profile', icon: 'School', manager: true },
   { label: 'Programmes', to: '/admin/programmes', icon: 'GraduationCap', manager: true },
-  { label: 'Admissions', to: '/admin/admissions', icon: 'ClipboardList', manager: true },
+  { label: 'Admissions & FAQs', to: '/admin/admissions', icon: 'ClipboardList', manager: true },
   { label: 'News', to: '/admin/news', icon: 'Newspaper' },
   { label: 'Events', to: '/admin/events', icon: 'CalendarDays' },
   { label: 'Gallery', to: '/admin/gallery', icon: 'Images' },
-  { label: 'Media library', to: '/admin/media', icon: 'FolderOpen' },
+  { label: 'Media Library', to: '/admin/media', icon: 'FolderOpen' },
   { label: 'Facilities', to: '/admin/facilities', icon: 'Building2', manager: true },
   { label: 'Testimonials', to: '/admin/testimonials', icon: 'Quote', manager: true },
   { label: 'Enquiries', to: '/admin/enquiries', icon: 'Inbox' },
-  { label: 'Site settings', to: '/admin/settings', icon: 'Settings', manager: true },
+  { label: 'Site Settings', to: '/admin/settings', icon: 'Settings', manager: true },
   { label: 'Administrators', to: '/admin/users', icon: 'Users', superAdmin: true },
-  { label: 'Activity log', to: '/admin/activity', icon: 'History' },
-  { label: 'My account', to: '/admin/account', icon: 'UserCog' },
+  { label: 'Activity Log', to: '/admin/activity', icon: 'History' },
+  { label: 'My Account', to: '/admin/account', icon: 'UserCog' },
 ];
 
 export const ROLE_LABELS = {
@@ -64,6 +64,7 @@ export const ROLE_LABELS = {
 };
 
 export const ICON_OPTIONS = [
+  'Award',
   'BedDouble',
   'BookOpen',
   'Building2',
@@ -75,6 +76,7 @@ export const ICON_OPTIONS = [
   'Lamp',
   'Library',
   'Lightbulb',
+  'MapPin',
   'Monitor',
   'School',
   'ShieldCheck',

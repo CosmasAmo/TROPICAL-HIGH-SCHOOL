@@ -41,7 +41,7 @@ export default function GalleryAdmin() {
 
   const loadCategories = async () => {
     try {
-      const { data } = await api.get('/gallery/categories');
+      const { data } = await api.get('/gallery/categories/all');
       setCategories(data.data.categories || []);
     } catch {
       // Ignore
@@ -51,7 +51,7 @@ export default function GalleryAdmin() {
   const loadImages = async () => {
     setLoading(true);
     try {
-      const { data } = await api.get('/gallery', {
+      const { data } = await api.get('/gallery/admin', {
         params: { page, limit: 18, category: selectedCategory || undefined },
       });
       setImages(data.data.images || []);
@@ -73,9 +73,10 @@ export default function GalleryAdmin() {
   }, [page, selectedCategory]);
 
   const openAddImage = () => {
+    const matchedCat = categories.find((c) => c.slug === selectedCategory);
     setImgForm({
       ...EMPTY_IMAGE,
-      categoryId: selectedCategory ? Number(selectedCategory) : categories[0]?.id || '',
+      categoryId: matchedCat?.id || categories[0]?.id || '',
       position: images.length,
     });
     setImgModal({ open: true, isEdit: false, item: null });
@@ -120,7 +121,7 @@ export default function GalleryAdmin() {
         toast.success('Image added to gallery.');
       }
       setImgModal({ open: false, isEdit: false, item: null });
-      await loadImages();
+      await Promise.all([loadImages(), loadCategories()]);
     } catch (err) {
       toast.error(apiMessage(err, 'Failed to save gallery image.'));
     } finally {
@@ -168,7 +169,7 @@ export default function GalleryAdmin() {
         toast.success('Image removed from gallery.');
       }
       setDeleteDialog({ open: false, type: '', item: null, busy: false });
-      await loadImages();
+      await Promise.all([loadImages(), loadCategories()]);
     } catch (err) {
       toast.error(apiMessage(err, 'Failed to delete item.'));
       setDeleteDialog((prev) => ({ ...prev, busy: false }));
@@ -278,9 +279,9 @@ export default function GalleryAdmin() {
         </div>
       )}
 
-      {pagination && pagination.pages > 1 && (
+      {pagination && pagination.totalPages > 1 && (
         <div className="border-t border-forest-900/10 pt-4">
-          <Pagination currentPage={page} totalPages={pagination.pages} onPageChange={(p) => setPage(p)} />
+          <Pagination page={page} totalPages={pagination.totalPages} onChange={(p) => setPage(p)} />
         </div>
       )}
 

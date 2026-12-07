@@ -19,7 +19,7 @@ const settings = [
     motto: 'In God We Trust',
     tagline: 'Where dreams are made real',
     description:
-      'Tropical High School is a mixed day and boarding secondary school in Idudi, Bugweri District, Eastern Uganda. Founded in 2016, the school offers O-Level, A-Level and UVTAB vocational programmes.',
+      'Tropical High School is a mixed day and boarding secondary school in Idudi, Bugweri District, Eastern Uganda. Founded in 2016, the school offers O-Level, A-Level and Uganda Vocational and Technical Assessment Board (UVTAB) vocational programmes.',
     logo_url: '/school-badge.png',
     logo_alt: 'Tropical High School badge',
   }),
@@ -86,7 +86,8 @@ const settings = [
       {
         icon: 'Hammer',
         title: 'Practical, career-ready skills',
-        description: 'Our UVTAB programme offers Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.',
+        description:
+          'Our Uganda Vocational and Technical Assessment Board (UVTAB) programme offers Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.',
       },
       {
         icon: 'Lightbulb',
@@ -125,36 +126,35 @@ const settings = [
     address: 'Idudi, Bugweri District',
     address_detail: 'Idudi, Bugweri District, Eastern Uganda',
     po_box: '',
-    phone_primary: '',
-    phone_secondary: '',
-    email: '',
+    phone_primary: '0782 279 595',
+    phone_secondary: '0700 182 868 / 0752 755 855',
+    email: 'tropicalschools21@gmail.com',
     admissions_email: '',
-    whatsapp: '',
-    maps_query: 'Idudi, Bugweri District, Uganda',
-    office_hours: '',
-    contact_note:
-      'The school’s official telephone and email addresses are being prepared for publication. Please use the enquiry form and the school office will be in touch. You are also welcome to visit the campus in Idudi, Bugweri District.',
+    whatsapp: '0782 279 595',
+    maps_query: 'Tropical High School Idudi, Bugweri District, Uganda',
+    office_hours: 'Monday – Friday, 8:00 AM – 5:00 PM · Saturday, 8:00 AM – 1:00 PM',
+    contact_note: '',
   }),
   setting('social_links', 'contact', {
     facebook_url: '',
     instagram_url: '',
     x_url: '',
-    youtube_url: '',
-    tiktok_url: '',
+    youtube_url: 'https://www.youtube.com/@tropicalhighschoolidudi',
+    tiktok_url: 'https://www.tiktok.com/@tropicalhighschoolidudi',
     linkedin_url: '',
   }),
   setting('footer', 'footer', {
     about:
-      'Tropical High School is a mixed day and boarding secondary school in Idudi, Bugweri District, Eastern Uganda. Founded in 2016, the school offers O-Level, A-Level and UVTAB vocational programmes.',
+      'Tropical High School is a mixed day and boarding secondary school in Idudi, Bugweri District, Eastern Uganda. Founded in 2016, the school offers O-Level, A-Level and Uganda Vocational and Technical Assessment Board (UVTAB) vocational programmes.',
     copyright: 'Tropical High School. All rights reserved.',
     notice: 'Photographs on this website were supplied by Tropical High School.',
   }),
   setting('seo_defaults', 'seo', {
     title: 'Tropical High School Idudi | O & A Level Secondary School in Bugweri, Uganda',
     description:
-      'Tropical High School, Idudi, is a mixed day and boarding secondary school in Bugweri District, Eastern Uganda, offering O-Level, A-Level and UVTAB vocational programmes.',
+      'Tropical High School, Idudi, is a mixed day and boarding secondary school in Bugweri District, Eastern Uganda, offering O-Level, A-Level and Uganda Vocational and Technical Assessment Board (UVTAB) vocational programmes.',
     keywords:
-      'Tropical High School, Tropical High School Idudi, secondary school Bugweri, O Level Uganda, A Level Uganda, boarding school Eastern Uganda, UVTAB vocational training, UNEB centre U3834, day and boarding school Uganda',
+      'Tropical High School, Tropical High School Idudi, secondary school Bugweri, O Level Uganda, A Level Uganda, boarding school Eastern Uganda, Uganda Vocational and Technical Assessment Board, UVTAB vocational training, UNEB centre U3834, day and boarding school Uganda',
     og_image: '/uploads/school/gate-assembly.webp',
   }),
   setting('about_page', 'about', {
@@ -269,7 +269,7 @@ const profile = {
   uneb_centre: 'U3834',
   regulator: 'Ministry of Education and Sports (MOES)',
   history:
-    'Tropical High School was originally founded in 2016 in Bugweri District, Eastern Uganda, by renowned educationists Mr. Kato Moses and Mr. Kisame Moses. Their quest was to produce a morally upright, academically sound, God-fearing and self-reliant global citizen in the Eastern region of Uganda at large.\n\nThe school has since carved a niche for itself among the best secondary schools in Uganda. It is a mixed secondary school with both day and boarding sections, licensed and registered with UNEB Centre No. U3834 under the Ministry of Education and Sports.\n\nTropical High School offers both O-Level and A-Level, with science and arts subjects. In order to equip learners with more skills, the school added the UVTAB programme, which includes Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation. These programmes have enabled learners to move beyond school with greater ease.',
+    'Tropical High School was originally founded in 2016 in Bugweri District, Eastern Uganda, by renowned educationists Mr. Kato Moses and Mr. Kisame Moses. Their quest was to produce a morally upright, academically sound, God-fearing and self-reliant global citizen in the Eastern region of Uganda at large.\n\nThe school has since carved a niche for itself among the best secondary schools in Uganda. We are a mixed day and boarding secondary school, established on a Christian foundation, values and principles, licensed and registered with UNEB Centre No. U3834 under the Ministry of Education and Sports. THS embraces spiritual growth amongst learners because we believe that a child who grows spiritually grows in discipline, respect and character — that is why our motto says “In God We Trust”.\n\nTropical High School offers both O-Level and A-Level, with science and arts subjects. In order to equip learners with more skills, the school added the Uganda Vocational and Technical Assessment Board (UVTAB) programme, which includes Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation. These programmes have enabled learners to move beyond school with greater ease.',
   vision: 'To become a model school in the region.',
   mission:
     'To produce a morally upright, academically sound, God-fearing and self-reliant global citizen.',
@@ -278,7 +278,7 @@ const profile = {
   objectives: JSON.stringify([
     'To provide a broad-based secondary education that develops the whole learner.',
     'To maintain a conducive learning environment in which every student can thrive.',
-    'To equip learners with practical vocational skills through the UVTAB programme.',
+    'To equip learners with practical vocational skills through the Uganda Vocational and Technical Assessment Board (UVTAB) programme.',
     'To nurture moral uprightness, self-esteem and a God-fearing character.',
     'To prepare students to become self-reliant and useful global citizens.',
     'To encourage talent, confidence and healthy competition through co-curricular life.',
@@ -305,7 +305,7 @@ const programmes = [
       'Tropical High School’s O-Level programme covers Senior One to Senior Four and is delivered under the New Lower Secondary Curriculum. Learners study a broad-based programme that includes science and arts subjects, supported by continuous classroom learning, practical work and co-curricular activity.\n\nThe O-Level years are also where we build study habits, confidence and character. Students are encouraged to ask questions, work in teams and take part in school life beyond the classroom.',
     highlights: [
       'Senior One to Senior Four',
-      'New Lower Secondary Curriculum',
+      'New Lower Secondary Curriculum (including Project)',
       'Science and arts subjects',
       'Continuous learning support and practical work',
       'Progression towards UCE',
@@ -336,21 +336,22 @@ const programmes = [
     position: 2,
   },
   {
-    title: 'UVTAB Vocational Programme',
+    title: 'Uganda Vocational and Technical Assessment Board (UVTAB) Programme',
     slug: 'uvtab-vocational-programme',
-    level: 'Vocational skills',
+    level: 'O-Level Vocational Studies (S.1–S.3)',
     summary:
-      'Practical, income-generating skills in Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.',
+      'Practical, income-generating skills in Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.',
     description:
-      'Tropical High School added the UVTAB vocational programme so that learners leave school with practical skills alongside their academic work. The programme includes Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.\n\nThese programmes have enabled our learners to move outside the school with a lot of ease, and they give students a stronger foundation for self-reliance, further training and future work.',
+      'Tropical High School added the Uganda Vocational and Technical Assessment Board (UVTAB) vocational programme so that learners leave school with practical skills alongside their academic work. The programme includes Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.\n\nThese programmes have enabled our learners to move outside the school with a lot of ease, and they give students a stronger foundation for self-reliance, further training and future work.',
     highlights: [
+      'Bakery',
       'Fashion & Design',
       'Computer Application',
       'Carpentry & Joinery',
       'Electrical Installation',
       'Skills for self-reliance and future work',
     ],
-    duration: 'Delivered alongside secondary studies',
+    duration: 'Delivered alongside O-Level studies (S.1–S.3)',
     image_url: '/uploads/school/campus-6.webp',
     image_alt: 'Students receiving practical vocational training at Tropical High School workshops',
     position: 3,
@@ -396,12 +397,13 @@ const departments = [
     name: 'Vocational & Technical Studies',
     slug: 'vocational-and-technical-studies',
     description:
-      'The UVTAB vocational programme equips learners with practical, career-ready skills across fashion, computing, construction and electrical work.',
+      'The Uganda Vocational and Technical Assessment Board (UVTAB) vocational programme equips learners with practical, career-ready skills across bakery, fashion, computing, construction and electrical work.',
     position: 3,
   },
 ];
 
 const vocationalSubjects = [
+  ['Bakery', 'UVTAB', 'Hands-on baking, food preparation and entrepreneurship skills for self-reliance.'],
   ['Fashion & Design', 'UVTAB', 'Practical training in garment design, construction and finishing.'],
   ['Computer Application', 'UVTAB', 'Foundational computer skills supported by the school’s computer laboratory and internet access.'],
   ['Carpentry & Joinery', 'UVTAB', 'Practical woodworking and joinery skills for construction and enterprise.'],
@@ -441,8 +443,8 @@ const faqs = [
   ['Which classes does Tropical High School admit?', 'The school admits boys and girls into O-Level (S1–S4) and A-Level (S5–S6).'],
   ['Is boarding available?', 'Yes. Tropical High School is a mixed secondary school with both day and boarding sections.'],
   ['Where is the school located?', 'The school is in Idudi, Bugweri District, Eastern Uganda.'],
-  ['What curriculum does the school follow?', 'The school offers the New Lower Secondary Curriculum at O-Level, science and arts subjects at A-Level, and the UVTAB vocational programme.'],
-  ['Does the school offer vocational subjects?', 'Yes. The UVTAB programme includes Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.'],
+  ['What curriculum does the school follow?', 'The school offers the New Lower Secondary Curriculum (including Project) at O-Level, science and arts subjects at A-Level, and the Uganda Vocational and Technical Assessment Board (UVTAB) vocational programme.'],
+  ['Does the school offer vocational subjects?', 'Yes. The Uganda Vocational and Technical Assessment Board (UVTAB) programme for S.1–S.3 includes Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.'],
   ['Are bursaries available?', 'The school offers bursaries to students who are financially disadvantaged yet gifted academically. Contact the school office for details.'],
   ['What documents are requested with an application?', 'The school’s admission form requests a recent report card, a PLE result slip for S1 entry or UCE result slip for S5 entry, and a recommendation letter where available.'],
   ['How do I start an application?', 'Complete the admission enquiry form on this website, or visit the school office in Idudi. The school office will guide you through the next steps.'],
@@ -458,7 +460,7 @@ const news = [
     excerpt:
       'The official Tropical High School website is now live, bringing school information, admissions and news together in one place.',
     content:
-      'Tropical High School is pleased to present its new official website. The site brings together information about the school, our academic programmes, admissions, school life and facilities in one place.\n\nVisitors can now learn about our O-Level, A-Level and UVTAB vocational programmes, explore the school’s history and values, and send an admission or general enquiry directly to the school office.\n\nThe website will continue to grow as the school publishes news, events and photographs. Parents, students, alumni and partners are welcome to get in touch through the contact page.',
+      'Tropical High School is pleased to present its new official website. The site brings together information about the school, our academic programmes, admissions, school life and facilities in one place.\n\nVisitors can now learn about our O-Level, A-Level and Uganda Vocational and Technical Assessment Board (UVTAB) vocational programmes, explore the school’s history and values, and send an admission or general enquiry directly to the school office.\n\nThe website will continue to grow as the school publishes news, events and photographs. Parents, students, alumni and partners are welcome to get in touch through the contact page.',
     cover: '/uploads/school/gate-assembly.webp',
     author: 'School Administration',
     featured: 1,
@@ -478,13 +480,13 @@ const news = [
     daysAgo: 5,
   },
   {
-    title: 'Practical skills through the UVTAB vocational programme',
+    title: 'Practical skills through the Uganda Vocational and Technical Assessment Board (UVTAB) programme',
     slug: 'practical-skills-through-the-uvtab-vocational-programme',
     category: 'Academics',
     excerpt:
-      'Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation give learners practical skills for life beyond school.',
+      'Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation give learners practical skills for life beyond school.',
     content:
-      'Alongside its academic programmes, Tropical High School offers the UVTAB vocational programme. Learners can develop practical skills in Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.\n\nThe programme was added to equip learners with more skills and to help them move beyond school with greater ease. It complements the school’s broad-based curriculum and its emphasis on self-reliance.\n\nProspective students and parents who would like to know more about the vocational options can contact the school office or send an enquiry through this website.',
+      'Alongside its academic programmes, Tropical High School offers the Uganda Vocational and Technical Assessment Board (UVTAB) vocational programme. Learners can develop practical skills in Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.\n\nThe programme was added to equip learners with more skills and to help them move beyond school with greater ease. It complements the school’s broad-based curriculum and its emphasis on self-reliance.\n\nProspective students and parents who would like to know more about the vocational options can contact the school office or send an enquiry through this website.',
     cover: '/uploads/school/campus-6.webp',
     author: 'School Administration',
     featured: 0,
@@ -502,6 +504,14 @@ const galleryCategories = [
 
 const galleryImages = [
   // School Life
+  ['Students at the In God We Trust Monument', 'students-in-god-we-trust', 'Students in school sweaters in front of the school motto monument and administration block.', 'school-life'],
+  ['Students Outside Administration Block', 'students-admin-block', 'Smiling learners gathered outside the Administration Block in Idudi.', 'school-life'],
+  ['Student Leaders at the Flagpole', 'student-leaders-flagpole', 'Student leaders posing together at the school flagpole monument.', 'school-life'],
+  ['Students Outside the Staff Room', 'students-staff-room', 'Learners in official school sweaters outside the Staff Room.', 'school-life'],
+  ['Students Walking Across Courtyard', 'students-courtyard-walk', 'Students walking together across the paved school courtyard.', 'school-life'],
+  ['Students Interacting in Courtyard', 'students-courtyard-lineup', 'Learners engaging in discussion on the campus courtyard.', 'school-life'],
+  ['Student Cohort at Flagpole', 'student-cohort-flagpole', 'A group of Tropical High School learners gathered at the flagpole.', 'school-life'],
+  ['Students by the Flagpole Monument', 'student-girls-flagpole', 'Students smiling together at the school flagpole.', 'school-life'],
   ['School Assembly at Main Gate', 'gate-assembly', 'Students gathered at the main school gate in Idudi.', 'school-life'],
   ['Campus Walkway and Blocks', 'campus-walkway', 'Learners moving between classrooms and administration blocks.', 'school-life'],
   ['O-Level Girls Campus Walk', 'olevel-girls-walk', 'Lower secondary students walking in their green school skirts.', 'school-life'],
@@ -515,6 +525,8 @@ const galleryImages = [
   ['Safeguarding and Wellbeing Club', 'safeguarding-club', 'Members of the student safeguarding and child protection initiative.', 'school-life'],
 
   // Academics (Green = O-Level, Navy Blue = A-Level, Science Labs, Classrooms)
+  ['UACE 2025 UNEB Best Performers', 'uace-2025-best-performers', 'Tropical High School, Idudi UACE 2025 UNEB Best Performers across Sciences and Arts.', 'academics'],
+  ['UCE 2025 UNEB Best Performers', 'uce-2025-best-performers', 'Tropical High School, Idudi UCE 2025 UNEB Best Performers.', 'academics'],
   ['O-Level Student Body (Green Uniforms)', 'olevel-students', 'Senior One to Senior Four students in their green sweaters and skirts/trousers.', 'academics'],
   ['O-Level Cohort Assembly', 'olevel-lineup', 'Lower secondary learners lined up for morning academic briefing.', 'academics'],
   ['A-Level Candidates Cohort (Navy Blue Uniforms)', 'alevel-class-photo', 'Senior Five and Senior Six students in their official navy blue uniforms.', 'academics'],
@@ -532,6 +544,8 @@ const galleryImages = [
   ['Senior Secondary Lesson', 'classroom-group-1', 'Classroom instruction in progress across science and arts subjects.', 'academics'],
 
   // Sports
+  ['Girls Sports Match on Campus Field', 'sports-netball-match', 'Students competing in a vibrant sports match on the Tropical High School grounds.', 'sports'],
+  ['Girls Sports Team & Coaches', 'sports-girls-team', 'Tropical High School girls sports team in black and yellow match kits with staff coaches.', 'sports'],
   ['Tropical High School Football Team Lineup', 'sports-team-lineup', 'School football team in their official blue and white match kits.', 'sports'],
   ['Team Huddle & Match Preparation', 'sports-huddle', 'Players and coaches strategizing before an inter-school match.', 'sports'],
   ['Sports Squad on Campus Grounds', 'sports-team-seated', 'Football squad seated together in front of the school administration.', 'sports'],
@@ -567,7 +581,7 @@ const facilities = [
     slug: 'computer-laboratory',
     summary: 'A computer laboratory with internet access, supporting Computer Application and digital learning.',
     description:
-      'The school’s computer laboratory has internet access and supports Computer Application within the UVTAB programme as well as the wider use of technology in learning. It gives learners practical exposure to the tools they will meet in further study and work.',
+      'The school’s computer laboratory has internet access and supports Computer Application within the Uganda Vocational and Technical Assessment Board (UVTAB) programme as well as the wider use of technology in learning. It gives learners practical exposure to the tools they will meet in further study and work.',
     features: JSON.stringify(['Computer laboratory', 'Internet access', 'Supports Computer Application', 'Practical digital skills']),
     icon: 'Monitor',
     imageUrl: '/uploads/school/campus-1.webp',

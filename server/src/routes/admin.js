@@ -396,7 +396,7 @@ router.delete(
   '/upload',
   requireManager,
   asyncHandler(async (req, res) => {
-    const url = String(req.body.url || '').trim();
+    const url = String(req.body?.url || req.query?.url || '').trim();
     if (!url) throw new ApiError(422, 'Provide the image URL to remove.');
     const publicId = publicIdFromUrl(url);
     if (!publicId) throw new ApiError(400, 'That file does not belong to the school media library.');

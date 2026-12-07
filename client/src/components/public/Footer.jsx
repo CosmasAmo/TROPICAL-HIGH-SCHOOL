@@ -33,12 +33,36 @@ const QUICK = [
   { label: 'Sitemap', to: '/sitemap.xml', external: true },
 ];
 
+function parsePhones(contact) {
+  const raw = [contact?.phone_primary, contact?.phone_secondary]
+    .filter(Boolean)
+    .join('/')
+    .split(/[/,·|\n]+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const seen = new Set();
+  const unique = raw.filter((phone) => {
+    const normalized = phone.replace(/\s+/g, '');
+    if (seen.has(normalized)) return false;
+    seen.add(normalized);
+    return true;
+  });
+  return unique.length ? unique : ['0782 279 595', '0700 182 868', '0752 755 855'];
+}
+
 export default function Footer() {
   const { profile, contact, socials, footer, setting } = useSettings();
   const identity = setting('site_identity', {});
-  const description =
+  const description = (
     footer?.about ||
-    'Tropical High School is a mixed day and boarding secondary school in Idudi, Bugweri District, Eastern Uganda. Founded in 2016, the school offers O-Level, A-Level and UVTAB vocational programmes.';
+    'Tropical High School is a mixed day and boarding secondary school in Idudi, Bugweri District, Eastern Uganda. Founded in 2016, the school offers O-Level, A-Level and Uganda Vocational and Technical Assessment Board (UVTAB) vocational programmes.'
+  ).replace(
+    /\bUVTAB vocational programmes\b/g,
+    'Uganda Vocational and Technical Assessment Board (UVTAB) vocational programmes',
+  );
+
+  const phones = parsePhones(contact);
+  const email = contact?.email || 'tropicalschools21@gmail.com';
   const activeSocials = SOCIAL_FIELDS.filter((item) => socials?.[item.key]);
   const year = new Date().getFullYear();
 
@@ -51,13 +75,13 @@ export default function Footer() {
       />
 
       <div className="container-page relative py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.15fr]">
           <div>
             <Logo light />
             <p className="mt-6 max-w-sm text-sm leading-7 text-cream/55">{description}</p>
             <p className="mt-6 font-display text-xl italic text-gold-200/90">“{profile?.motto || 'In God We Trust'}”</p>
             {activeSocials.length ? (
-              <div className="mt-7 flex flex-wrap gap-2.5">
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
                 {activeSocials.map((social) => {
                   const Icon = SOCIAL_ICONS[social.icon] || Facebook;
                   return (
@@ -67,9 +91,10 @@ export default function Footer() {
                       target="_blank"
                       rel="noreferrer noopener"
                       aria-label={`Tropical High School on ${social.label}`}
-                      className="grid h-9 w-9 place-items-center rounded-full border border-cream/15 text-cream/65 transition hover:border-gold-300/60 hover:bg-white/5 hover:text-gold-200"
+                      className="inline-flex items-center gap-2 rounded-full border border-cream/15 px-3.5 py-2 text-xs font-medium text-cream/75 transition hover:border-gold-300/60 hover:bg-white/5 hover:text-gold-200"
                     >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{social.label}</span>
                     </a>
                   );
                 })}
@@ -112,35 +137,33 @@ export default function Footer() {
 
           <div>
             <h3 className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-cream/45">Visit or write</h3>
-            <ul className="mt-5 space-y-4 text-sm text-cream/65">
+            <ul className="mt-5 space-y-3.5 text-sm text-cream/70">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
-                <span>{contact?.address_detail || `${profile?.location}, ${profile?.district}, ${profile?.region}`}</span>
+                <span>{contact?.address_detail || `${profile?.location || 'Idudi'}, ${profile?.district || 'Bugweri District'}, ${profile?.region || 'Eastern Uganda'}`}</span>
               </li>
-              {contact?.phone_primary ? (
-                <li>
-                  <a href={`tel:${contact.phone_primary.replace(/\s+/g, '')}`} className="flex items-center gap-3 hover:text-cream">
-                    <Phone className="h-4 w-4 text-gold-300" aria-hidden="true" />
-                    {contact.phone_primary}
-                  </a>
-                </li>
-              ) : null}
-              {contact?.email ? (
-                <li>
-                  <a href={`mailto:${contact.email}`} className="flex items-center gap-3 break-all hover:text-cream">
-                    <Mail className="h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
-                    {contact.email}
-                  </a>
-                </li>
-              ) : null}
-              {!contact?.phone_primary && !contact?.email ? (
-                <li className="rounded-2xl border border-cream/10 bg-white/5 p-4 text-xs leading-6 text-cream/55">
-                  Official telephone and email contacts are being prepared for publication. Please use the enquiry form and
-                  the school office will respond.
-                </li>
-              ) : null}
+              <li className="flex items-start gap-3">
+                <Phone className="mt-1 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
+                <div className="flex flex-col gap-1">
+                  {phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s+/g, '')}`}
+                      className="transition hover:text-cream"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
+              </li>
+              <li>
+                <a href={`mailto:${email}`} className="flex items-center gap-3 break-all transition hover:text-cream">
+                  <Mail className="h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
+                  {email}
+                </a>
+              </li>
               {profile?.unebCentre ? (
-                <li className="pt-1 text-[0.7rem] uppercase tracking-[0.14em] text-cream/35">
+                <li className="pt-1 text-[0.7rem] uppercase tracking-[0.14em] text-cream/40">
                   UNEB Centre No. {profile.unebCentre}
                 </li>
               ) : null}

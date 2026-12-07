@@ -27,6 +27,7 @@ import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { cn } from '../lib/utils';
 import { SITE_IMAGES, getProgrammeImage, getProgrammeAlt } from '../lib/siteImages';
+import { withDefaults } from '../lib/pageDefaults';
 
 const FALLBACK_STATS = [
   { value: '2016', label: 'Founded' },
@@ -44,7 +45,8 @@ const FALLBACK_WHY = [
   {
     icon: 'Hammer',
     title: 'Practical, career-ready skills',
-    description: 'UVTAB vocational learning in Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.',
+    description:
+      'Uganda Vocational and Technical Assessment Board (UVTAB) vocational learning in Bakery, Fashion & Design, Computer Application, Carpentry & Joinery and Electrical Installation.',
   },
   {
     icon: 'Lightbulb',
@@ -74,15 +76,22 @@ const FALLBACK_VALUES = [
   { title: 'God-fearing', description: 'Our motto, In God We Trust, shapes the character we seek to build.' },
 ];
 
+const expandUvtab = (text) => {
+  if (!text || /Uganda Vocational and Technical Assessment Board/i.test(text)) return text;
+  return text.replace(/\bUVTAB\b/g, 'Uganda Vocational and Technical Assessment Board (UVTAB)');
+};
+
 export default function Home() {
   const { settings, profile, coreValues, loading: settingsLoading, error: settingsError } = useSettings();
 
   const hero = settings?.home_hero || {};
+  const slider = settings?.home_slider || {};
   const stats = settings?.home_stats?.items?.length ? settings.home_stats.items : FALLBACK_STATS;
-  const welcome = settings?.welcome || {};
+  const welcome = withDefaults('welcome', settings?.welcome);
   const about = settings?.home_about || {};
-  const why = settings?.why_choose || {};
-  const cta = settings?.home_cta || {};
+  const why = withDefaults('why_choose', settings?.why_choose);
+  const schoolLifeHome = withDefaults('home_school_life', settings?.home_school_life);
+  const cta = withDefaults('home_cta', settings?.home_cta);
   const whyItems = why.items?.length ? why.items : FALLBACK_WHY;
   const aboutValues = about.values?.length ? about.values : coreValues.length ? coreValues : FALLBACK_VALUES;
 
@@ -114,7 +123,7 @@ export default function Home() {
       <Seo path="/" />
 
       {/* Academic Pathways Hero Slider */}
-      <HeroSlider heroSettings={hero} />
+      <HeroSlider heroSettings={hero} sliderSettings={slider} />
 
       {/* Verified School Facts Strip */}
       {stats.length > 0 ? (
@@ -156,11 +165,7 @@ export default function Home() {
             <div className="relative mx-auto max-w-md lg:mx-0">
               <div className="absolute -left-4 -top-4 h-full w-full rounded-[2rem_7rem_2rem_7rem] border border-gold-400/50" aria-hidden="true" />
               <SmartImage
-                src={
-                  welcome.image_url && !welcome.image_url.includes('campus-2')
-                    ? welcome.image_url
-                    : SITE_IMAGES.campusWalkway
-                }
+                src={welcome.image_url || SITE_IMAGES.campusWalkway}
                 alt={welcome.image_alt || 'Tropical High School community'}
                 className="aspect-[4/5] rounded-[2rem_7rem_2rem_7rem] shadow-lift"
               />
@@ -187,7 +192,7 @@ export default function Home() {
               {[
                 { icon: MapPin, text: `${profile.location || 'Idudi'}, ${profile.district || 'Bugweri District'}` },
                 { icon: GraduationCap, text: profile.levels || 'O-Level (S1–S4) and A-Level (S5–S6)' },
-                { icon: BookOpen, text: 'Science, arts and UVTAB vocational learning' },
+                { icon: BookOpen, text: 'Science, arts and Uganda Vocational and Technical Assessment Board (UVTAB) learning' },
                 { icon: ShieldCheck, text: `UNEB Centre No. ${profile.unebCentre || 'U3834'}` },
               ].map((item) => (
                 <p key={item.text} className="flex items-start gap-2.5 rounded-2xl border border-forest-900/10 bg-white/70 px-4 py-3 text-xs leading-5 text-forest-900/65">
@@ -230,8 +235,8 @@ export default function Home() {
                     <IconBadge name={item.icon} />
                     <span className="font-display text-2xl text-forest-900/15">{String(index + 1).padStart(2, '0')}</span>
                   </div>
-                  <h3 className="mt-5 text-xl leading-snug">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-forest-900/60">{item.description}</p>
+                  <h3 className="mt-5 text-xl leading-snug">{expandUvtab(item.title)}</h3>
+                  <p className="mt-3 text-sm leading-7 text-forest-900/60">{expandUvtab(item.description)}</p>
                 </article>
               </Reveal>
             ))}
@@ -281,12 +286,12 @@ export default function Home() {
                         imgClassName="transition duration-700 ease-editorial group-hover:scale-[1.04]"
                       />
                       <span className="absolute left-4 top-4 rounded-full bg-forest-950/80 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-cream backdrop-blur">
-                        {programme.level}
+                        {expandUvtab(programme.level)}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <h3 className="text-xl leading-snug">{programme.title}</h3>
-                      <p className="mt-3 text-sm leading-7 text-forest-900/60">{programme.summary}</p>
+                      <h3 className="text-xl leading-snug">{expandUvtab(programme.title)}</h3>
+                      <p className="mt-3 text-sm leading-7 text-forest-900/60">{expandUvtab(programme.summary)}</p>
                       {programme.highlights?.length ? (
                         <ul className="mt-5 space-y-2">
                           {programme.highlights.slice(0, 3).map((highlight) => (
@@ -351,12 +356,13 @@ export default function Home() {
       <section className="relative overflow-hidden bg-white py-20 sm:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16">
           <Reveal>
-            <p className="eyebrow">School life</p>
+            <p className="eyebrow">{schoolLifeHome.eyebrow || 'School life'}</p>
             <h2 className="mt-4 text-3xl leading-[1.1] sm:text-4xl lg:text-[2.8rem]">
-              Learning that reaches beyond the classroom.
+              {schoolLifeHome.heading || 'Learning that reaches beyond the classroom.'}
             </h2>
             <p className="mt-6 text-[1.02rem] leading-8 text-forest-900/65">
-              {settings?.school_life_page?.activities_body ||
+              {schoolLifeHome.body ||
+                settings?.school_life_page?.activities_body ||
                 'Our school promotes a conducive environment for learners to explore valuable skills, not only through formal education but also through co-curricular activities, training and organised inter-house competitions.'}
             </p>
             <div className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -389,21 +395,24 @@ export default function Home() {
           <Reveal delay={0.1} className="relative">
             <div className="grid grid-cols-2 gap-4">
               <SmartImage
-                src="/uploads/school/sports-huddle.webp"
+                src={schoolLifeHome.image_primary || SITE_IMAGES.sportsHuddle}
                 alt="Co-curricular and sports at Tropical High School"
                 className="aspect-[3/4] rounded-[6rem_2rem_2rem_2rem] shadow-soft"
               />
               <div className="mt-10 grid gap-4">
                 <SmartImage
-                  src="/uploads/school/gate-assembly.webp"
-                  alt="The school environment at Tropical High School"
+                  src={schoolLifeHome.image_secondary || SITE_IMAGES.studentsAdminBlock}
+                  alt="Students outside the Administration Block at Tropical High School"
                   className="aspect-square rounded-[2rem_2rem_6rem_2rem] shadow-soft"
                 />
                 <div className="rounded-3xl bg-forest-800 p-5 text-cream">
                   <Trophy className="h-5 w-5 text-gold-300" aria-hidden="true" />
-                  <p className="mt-3 font-display text-2xl leading-tight">A platform for every talent.</p>
+                  <p className="mt-3 font-display text-2xl leading-tight">
+                    {schoolLifeHome.card_title || 'A platform for every talent.'}
+                  </p>
                   <p className="mt-2 text-[0.7rem] leading-5 text-cream/60">
-                    District and national participation in public speaking, debate and poetry.
+                    {schoolLifeHome.card_note ||
+                      'District and national participation in public speaking, debate and poetry.'}
                   </p>
                 </div>
               </div>
@@ -534,11 +543,7 @@ export default function Home() {
       {/* CTA */}
       <section className="relative isolate overflow-hidden bg-forest-900 text-cream">
         <SmartImage
-          src={
-            cta.image_url && !cta.image_url.includes('campus-4')
-              ? cta.image_url
-              : SITE_IMAGES.olevelGirlsWalk
-          }
+          src={cta.image_url || SITE_IMAGES.olevelGirlsWalk}
           alt="Tropical High School students"
           className="absolute inset-0 h-full w-full"
           imgClassName="object-cover"

@@ -77,7 +77,7 @@ router.get(
       publishedCategories(),
     ]);
 
-    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    res.set('Cache-Control', 'no-cache');
     res.json({
       success: true,
       data: {
@@ -92,7 +92,7 @@ router.get(
 router.get(
   '/categories',
   asyncHandler(async (req, res) => {
-    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    res.set('Cache-Control', 'no-cache');
     res.json({ success: true, data: { categories: await publishedCategories() } });
   }),
 );
@@ -105,8 +105,14 @@ router.get(
     const conditions = [];
     const params = [];
     if (req.query.category) {
-      conditions.push('g.category_id = ?');
-      params.push(Number(req.query.category));
+      const rawCategory = String(req.query.category).trim();
+      if (/^\d+$/.test(rawCategory)) {
+        conditions.push('g.category_id = ?');
+        params.push(Number(rawCategory));
+      } else {
+        conditions.push('c.slug = ?');
+        params.push(rawCategory);
+      }
     }
     if (req.query.q) {
       conditions.push('(g.title LIKE ? OR g.caption LIKE ?)');
@@ -116,7 +122,10 @@ router.get(
     const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
     const [rows, countRows] = await Promise.all([
       query(`${imageSelect} ${where} ORDER BY g.position ASC, g.id ASC LIMIT ${limit} OFFSET ${offset}`, params),
-      query(`SELECT COUNT(*) AS total FROM gallery_images g ${where}`, params),
+      query(
+        `SELECT COUNT(*) AS total FROM gallery_images g LEFT JOIN gallery_categories c ON c.id = g.category_id ${where}`,
+        params,
+      ),
     ]);
     res.set('Cache-Control', 'no-store');
     res.json({ success: true, data: { images: rows.map(mapImage), pagination: paginationMeta(Number(countRows[0].total), page, limit) } });
@@ -312,9 +321,19 @@ router.put(
     const existing = await queryOne('SELECT * FROM gallery_images WHERE id = ?', [req.params.id]);
     if (!existing) throw notFound('That gallery image could not be found.');
     const body = req.body;
+    const nextUrl = body.url || existing.url;
     await query(
-      'UPDATE gallery_images SET category_id = ?, title = ?, alt_text = ?, caption = ?, position = ?, is_published = ? WHERE id = ?',
-      [body.categoryId || null, body.title, body.altText || null, body.caption || null, body.position || 0, body.isPublished ? 1 : 0, req.params.id],
+      'UPDATE gallery_images SET category_id = ?, title = ?, alt_text = ?, caption = ?, url = ?, position = ?, is_published = ? WHERE id = ?',
+      [
+        body.categoryId || null,
+        body.title,
+        body.altText || null,
+        body.caption || null,
+        nextUrl,
+        body.position || 0,
+        body.isPublished ? 1 : 0,
+        req.params.id,
+      ],
     );
     const row = await queryOne(`${imageSelect} WHERE g.id = ?`, [req.params.id]);
     await logActivity({ userId: req.user.id, action: 'gallery.image_update', entityType: 'gallery_images', entityId: row.id, description: `Updated gallery image "${row.title}".`, req });
@@ -330,7 +349,13 @@ router.delete(
     const existing = await queryOne('SELECT * FROM gallery_images WHERE id = ?', [req.params.id]);
     if (!existing) throw notFound('That gallery image could not be found.');
     await query('DELETE FROM gallery_images WHERE id = ?', [req.params.id]);
-    await removeFile(publicIdFromUrl(existing.url));
+    const publicId = publicIdFromUrl(existing.url);
+    if (publicId && publicId.startsWith('gallery/')) {
+      const stillUsed = await queryOne('SELECT id FROM gallery_images WHERE url = ? LIMIT 1', [existing.url]);
+      if (!stillUsed) {
+        await removeFile(publicId);
+      }
+    }
     await logActivity({ userId: req.user.id, action: 'gallery.image_delete', entityType: 'gallery_images', entityId: existing.id, description: `Deleted gallery image "${existing.title}".`, req });
     res.json({ success: true, message: 'Image removed from the gallery.' });
   }),

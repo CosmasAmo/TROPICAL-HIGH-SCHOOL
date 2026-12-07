@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BadgeCheck,
+  Banknote,
   BedDouble,
   CalendarDays,
   CheckCircle2,
@@ -10,18 +11,21 @@ import {
   GraduationCap,
   MapPin,
   MessageCircle,
+  Phone,
   ShieldCheck,
 } from 'lucide-react';
 import Seo from '../components/common/Seo';
 import PageHero from '../components/common/PageHero';
 import Reveal from '../components/common/Reveal';
 import SectionHeading from '../components/common/SectionHeading';
+import SmartImage from '../components/common/SmartImage';
 import { ErrorState } from '../components/common/Loading';
 import AdmissionForm from '../components/public/AdmissionForm';
 import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { SITE_IMAGES } from '../lib/siteImages';
+import { withDefaults } from '../lib/pageDefaults';
 
 const FACTS = [
   {
@@ -46,6 +50,26 @@ const FACTS = [
   },
 ];
 
+const FEES_STRUCTURE = [
+  {
+    classLabel: 'S.2, S.3 and S.4',
+    levelNote: 'Lower Secondary (O-Level)',
+    boarding: 'UGX 680,000',
+    day: 'UGX 280,000',
+  },
+  {
+    classLabel: 'S.6',
+    levelNote: 'Advanced Secondary (A-Level)',
+    boarding: 'UGX 700,000',
+    day: 'UGX 300,000',
+  },
+];
+
+function expandUvtab(text) {
+  if (!text || /Uganda Vocational and Technical Assessment Board/i.test(text)) return text;
+  return text.replace(/\bUVTAB\b/g, 'Uganda Vocational and Technical Assessment Board (UVTAB)');
+}
+
 function InfoSkeleton() {
   return (
     <div className="container-page py-16 sm:py-24" role="status" aria-label="Loading admission information">
@@ -65,7 +89,8 @@ function InfoSkeleton() {
 
 export default function Admissions() {
   const { settings, profile } = useSettings();
-  const page = settings?.admissions_page || {};
+  const page = withDefaults('admissions_page', settings?.admissions_page);
+  const feesRows = Array.isArray(page.fees_rows) && page.fees_rows.length ? page.fees_rows : FEES_STRUCTURE;
   const { data, loading, error, reload } = useAsyncData(async () => {
     const { data: response } = await api.get('/admissions');
     return response.data;
@@ -77,8 +102,8 @@ export default function Admissions() {
   return (
     <>
       <Seo
-        title="Admissions — O-Level and A-Level"
-        description="Admissions at Tropical High School, Idudi: boys and girls are admitted into O-Level (S1–S4) and A-Level (S5–S6), day and boarding. Start an online admission enquiry with the school office."
+        title="Admissions & Fees Structure — O-Level and A-Level"
+        description="Admissions and school fees structure at Tropical High School, Idudi: boys and girls are admitted into O-Level (S1–S4) and A-Level (S5–S6), day and boarding. Start an online admission enquiry with the school office."
         path="/admissions"
         image={SITE_IMAGES.gate}
       />
@@ -90,7 +115,7 @@ export default function Admissions() {
           page.intro ||
           'Tropical High School admits boys and girls into O-Level (S1–S4) and A-Level (S5–S6), in both the day and boarding sections. The admission process begins with an enquiry to the school office.'
         }
-        imageUrl={SITE_IMAGES.gate}
+        imageUrl={page.hero_image || SITE_IMAGES.gate}
         imageAlt="Tropical High School campus gates and student assembly in Idudi, Bugweri District"
         breadcrumbs={[{ label: 'Admissions' }]}
       >
@@ -98,6 +123,10 @@ export default function Admissions() {
           <a href="#admission-form" className="btn-gold">
             Start an admission enquiry
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href="#fees-structure" className="btn-ghost-light">
+            <Banknote className="h-4 w-4" aria-hidden="true" />
+            School fees structure
           </a>
           <Link to="/contact" className="btn-ghost-light">
             Talk to the school
@@ -123,6 +152,99 @@ export default function Admissions() {
         </div>
       </section>
 
+      {/* School Fees Structure */}
+      <section id="fees-structure" className="scroll-mt-24 bg-white py-16 sm:py-24">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="School Fees"
+            title={page.fees_heading || 'School fees structure'}
+            intro={page.fees_intro || 'Please note the following about our school fees across the boarding and day sections.'}
+          />
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
+            <Reveal>
+              <div className="overflow-hidden rounded-4xl border border-forest-900/10 bg-white shadow-soft">
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[420px] border-collapse text-left">
+                    <thead>
+                      <tr className="bg-forest-950 text-cream">
+                        <th className="px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em]">Class</th>
+                        <th className="px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em]">Boarding section</th>
+                        <th className="px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em]">Day section</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-forest-900/10">
+                      {feesRows.map((row, idx) => (
+                        <tr key={`${row.classLabel}-${idx}`} className="transition hover:bg-cream/50">
+                          <td className="px-6 py-5">
+                            <p className="font-display text-xl font-medium text-forest-950">{row.classLabel}</p>
+                            {row.levelNote ? <p className="mt-0.5 text-xs text-forest-900/50">{row.levelNote}</p> : null}
+                          </td>
+                          <td className="px-6 py-5">
+                            <span className="font-display text-xl font-semibold text-forest-900 sm:text-2xl">
+                              {row.boarding}
+                            </span>
+                            <span className="mt-0.5 block text-[0.68rem] uppercase tracking-[0.12em] text-forest-900/45">
+                              per term
+                            </span>
+                          </td>
+                          <td className="px-6 py-5">
+                            <span className="font-display text-xl font-semibold text-forest-900 sm:text-2xl">
+                              {row.day}
+                            </span>
+                            <span className="mt-0.5 block text-[0.68rem] uppercase tracking-[0.12em] text-forest-900/45">
+                              per term
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="border-t border-forest-900/10 bg-cream/60 px-6 py-4 text-xs leading-6 text-forest-900/65">
+                  {page.fees_note}
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div className="rounded-4xl border border-gold-400/35 bg-gold-50/60 p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-800 text-cream">
+                    <Banknote className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-2xl text-forest-950">Fees &amp; bursary enquiries</h3>
+                </div>
+                <p className="mt-4 text-sm leading-7 text-forest-900/70">
+                  {page.bursary_note}
+                </p>
+                <div className="mt-5 space-y-2 border-t border-forest-900/10 pt-4 text-xs text-forest-900/75">
+                  <p className="flex items-center gap-2 font-semibold text-forest-950">
+                    <Phone className="h-3.5 w-3.5 text-forest-700" aria-hidden="true" />
+                    Call the school office:
+                  </p>
+                  <p className="flex flex-wrap gap-x-3 gap-y-1">
+                    <a href="tel:0782279595" className="font-medium hover:underline">
+                      0782 279 595
+                    </a>
+                    <a href="tel:0700182868" className="font-medium hover:underline">
+                      0700 182 868
+                    </a>
+                    <a href="tel:0752755855" className="font-medium hover:underline">
+                      0752 755 855
+                    </a>
+                  </p>
+                </div>
+                <a href="#admission-form" className="btn-primary btn-sm mt-6">
+                  Start an admission enquiry
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {loading ? (
         <InfoSkeleton />
       ) : error ? (
@@ -136,7 +258,7 @@ export default function Admissions() {
       ) : (
         <>
           {/* Requirements and procedure */}
-          <section className="bg-white py-16 sm:py-24">
+          <section className="py-16 sm:py-24">
             <div className="container-page">
               {info.intro ? (
                 <Reveal className="mx-auto max-w-3xl text-center">
@@ -148,7 +270,7 @@ export default function Admissions() {
               <div className="mt-12 grid gap-6 lg:grid-cols-2">
                 {info.requirements?.length ? (
                   <Reveal>
-                    <div className="h-full rounded-4xl border border-forest-900/10 bg-cream/60 p-6 sm:p-8">
+                    <div className="h-full rounded-4xl border border-forest-900/10 bg-white p-6 shadow-soft sm:p-8">
                       <div className="flex items-center gap-3">
                         <span className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-800 text-cream">
                           <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
@@ -195,7 +317,7 @@ export default function Admissions() {
 
           {/* Documents and dates */}
           {(info.documents?.length || info.datesNote) && (
-            <section className="py-16 sm:py-20">
+            <section className="pb-16 sm:pb-20">
               <div className="container-page grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                 {info.documents?.length ? (
                   <Reveal>
@@ -272,16 +394,23 @@ export default function Admissions() {
                 </Reveal>
 
                 <Reveal delay={0.08} className="space-y-4">
-                  <div className="rounded-3xl border border-forest-900/10 bg-cream/60 p-6">
-                    <h3 className="text-xl">Prefer to visit?</h3>
-                    <p className="mt-3 text-sm leading-7 text-forest-900/60">
-                      The school is in Idudi, Bugweri District, Eastern Uganda. Please contact the school office before visiting
-                      so that the right member of staff is available to meet you.
-                    </p>
-                    <Link to="/contact" className="btn-outline btn-sm mt-5">
-                      Contact and directions
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
+                  <div className="overflow-hidden rounded-3xl border border-forest-900/10 bg-cream/60">
+                    <SmartImage
+                      src={page.visit_image || SITE_IMAGES.studentsAdminBlock}
+                      alt="Students outside the Administration Block at Tropical High School, Idudi"
+                      className="aspect-[16/10] w-full"
+                    />
+                    <div className="p-6">
+                      <h3 className="text-xl">Prefer to visit?</h3>
+                      <p className="mt-3 text-sm leading-7 text-forest-900/60">
+                        The school is in Idudi, Bugweri District, Eastern Uganda. Please contact the school office before
+                        visiting so that the right member of staff is available to meet you.
+                      </p>
+                      <Link to="/contact" className="btn-outline btn-sm mt-5">
+                        Contact and directions
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
 
                   <div className="rounded-3xl border border-forest-900/10 bg-forest-950 p-6 text-cream">
@@ -341,7 +470,9 @@ export default function Admissions() {
                             </span>
                           </span>
                         </summary>
-                        <div className="px-5 pb-5 text-sm leading-7 text-forest-900/65 sm:px-6">{faq.answer}</div>
+                        <div className="px-5 pb-5 text-sm leading-7 text-forest-900/65 sm:px-6">
+                          {expandUvtab(faq.answer)}
+                        </div>
                       </details>
                     ))}
                   </div>

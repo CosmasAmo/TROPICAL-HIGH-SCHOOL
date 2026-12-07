@@ -12,6 +12,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { SITE_IMAGES } from '../lib/siteImages';
+import { withDefaults } from '../lib/pageDefaults';
 
 const FACILITY_DEFAULT_IMAGES = {
   classrooms: SITE_IMAGES.classroomStudy,
@@ -106,7 +107,7 @@ function FacilityCard({ facility, index }) {
 
 export default function Facilities() {
   const { settings, profile } = useSettings();
-  const page = settings?.facilities_page || {};
+  const page = withDefaults('facilities_page', settings?.facilities_page);
   const { data, loading, error, reload } = useAsyncData(async () => {
     const { data: response } = await api.get('/facilities');
     return response.data.facilities || [];
@@ -129,7 +130,7 @@ export default function Facilities() {
           page.intro ||
           'Tropical High School’s learning environment includes the classrooms, laboratories, library and boarding facilities that support day-to-day school life.'
         }
-        imageUrl={SITE_IMAGES.campusWalkway}
+        imageUrl={page.hero_image || SITE_IMAGES.campusWalkway}
         imageAlt="Tropical High School campus grounds in Idudi"
         breadcrumbs={[{ label: 'Facilities' }]}
       >
@@ -199,7 +200,7 @@ export default function Facilities() {
         <div className="container-page grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
           <Reveal className="relative">
             <SmartImage
-              src={SITE_IMAGES.scienceFlame}
+              src={page.environment_image || SITE_IMAGES.scienceFlame}
               alt="Practical learning and science equipment at Tropical High School"
               className="aspect-[4/5] rounded-[7rem_2rem_2rem_2rem] shadow-lift"
             />

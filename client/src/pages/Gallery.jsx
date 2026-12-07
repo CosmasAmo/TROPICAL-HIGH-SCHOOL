@@ -13,6 +13,7 @@ import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { cn, pluralize } from '../lib/utils';
 import { SITE_IMAGES } from '../lib/siteImages';
+import { withDefaults } from '../lib/pageDefaults';
 
 const TILE_RATIOS = [
   'aspect-[4/5]',
@@ -41,7 +42,7 @@ function GallerySkeleton() {
 
 export default function Gallery() {
   const { settings } = useSettings();
-  const page = settings?.gallery_page || {};
+  const page = withDefaults('gallery_page', settings?.gallery_page);
   const [params, setParams] = useSearchParams();
 
   const category = params.get('category') || '';
@@ -112,7 +113,7 @@ export default function Gallery() {
           page.intro ||
           'A growing collection of photographs from the school. Images are organised by category and can be viewed in full screen.'
         }
-        imageUrl={SITE_IMAGES.campusWalkway}
+        imageUrl={page.hero_image || SITE_IMAGES.campusWalkway}
         imageAlt="Tropical High School campus, Idudi, Bugweri District"
         breadcrumbs={[{ label: 'Gallery' }]}
       >

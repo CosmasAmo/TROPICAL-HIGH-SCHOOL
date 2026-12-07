@@ -13,6 +13,15 @@ export const SITE_IMAGES = {
   campusWalkway: img('campus-walkway'),
   safeguardingClub: img('safeguarding-club'),
   schoolDinner: img('school-dinner'),
+  studentsInGodWeTrust: img('students-in-god-we-trust'),
+  studentsAdminBlock: img('students-admin-block'),
+  studentsStaffRoom: img('students-staff-room'),
+  studentsOutsideStaffRoom: img('students-outside-staff-room'),
+  studentLeadersFlagpole: img('student-leaders-flagpole'),
+  studentCohortFlagpole: img('student-cohort-flagpole'),
+  studentsCourtyardWalk: img('students-courtyard-walk'),
+  studentsCourtyardLineup: img('students-courtyard-lineup'),
+  studentGirlsFlagpole: img('student-girls-flagpole'),
 
   // O-Level (green uniform)
   olevelStudents: img('olevel-students'),
@@ -29,6 +38,10 @@ export const SITE_IMAGES = {
   alevelWalk: img('alevel-walk-2'),
   alevelWalkClose: img('alevel-walk-3'),
   alevelGroup: img('alevel-group-2'),
+
+  // Academic Performance (UNEB)
+  uace2025BestPerformers: img('uace-2025-best-performers'),
+  uce2025BestPerformers: img('uce-2025-best-performers'),
 
   // Academics
   scienceFlame: img('science-practical-flame'),
@@ -52,6 +65,8 @@ export const SITE_IMAGES = {
   sportsSquad: img('sports-squad'),
   sportsBall: img('sports-ball'),
   sportsCelebration: img('sports-celebration'),
+  sportsNetballMatch: img('sports-netball-match'),
+  sportsGirlsTeam: img('sports-girls-team'),
 };
 
 // Fallback image per department slug (used when the department has no image set).

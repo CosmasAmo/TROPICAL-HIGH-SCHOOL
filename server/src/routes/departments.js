@@ -52,7 +52,7 @@ router.get(
   '/',
   asyncHandler(async (req, res) => {
     const departments = await loadDepartments(true);
-    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    res.set('Cache-Control', 'no-cache');
     res.json({ success: true, data: { departments } });
   }),
 );

@@ -1,4 +1,5 @@
 import {
+  Award,
   BedDouble,
   BookOpen,
   Building2,
@@ -10,6 +11,7 @@ import {
   Lamp,
   Library,
   Lightbulb,
+  MapPin,
   Monitor,
   School,
   ShieldCheck,
@@ -21,6 +23,7 @@ import {
 import { cn } from '../../lib/utils';
 
 const ICONS = {
+  Award,
   BedDouble,
   BookOpen,
   Building2,
@@ -32,6 +35,7 @@ const ICONS = {
   Lamp,
   Library,
   Lightbulb,
+  MapPin,
   Monitor,
   School,
   ShieldCheck,

@@ -21,6 +21,40 @@ const DEFAULT_PROFILE = {
   logoUrl: '',
 };
 
+const DEFAULT_CONTACT = {
+  address: 'Idudi, Bugweri District',
+  address_detail: 'Idudi, Bugweri District, Eastern Uganda',
+  po_box: '',
+  phone_primary: '0782 279 595',
+  phone_secondary: '0700 182 868 / 0752 755 855',
+  email: 'tropicalschools21@gmail.com',
+  admissions_email: '',
+  whatsapp: '0782 279 595',
+  maps_query: 'Tropical High School Idudi, Bugweri District, Uganda',
+  office_hours: 'Monday – Friday, 8:00 AM – 5:00 PM · Saturday, 8:00 AM – 1:00 PM',
+  contact_note: '',
+};
+
+const DEFAULT_SOCIALS = {
+  tiktok_url: 'https://www.tiktok.com/@tropicalhighschoolidudi',
+  youtube_url: 'https://www.youtube.com/@tropicalhighschoolidudi',
+};
+
+function mergeNonEmpty(defaults, overrides = {}) {
+  const merged = { ...defaults };
+  for (const [key, val] of Object.entries(overrides || {})) {
+    if (typeof val === 'string') {
+      const trimmed = val.trim();
+      if (trimmed && !/being prepared for publication/i.test(trimmed)) {
+        merged[key] = trimmed;
+      }
+    } else if (val !== undefined && val !== null) {
+      merged[key] = val;
+    }
+  }
+  return merged;
+}
+
 export function SettingsProvider({ children }) {
   const [settings, setSettings] = useState({});
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
@@ -56,8 +90,8 @@ export function SettingsProvider({ children }) {
       error,
       reload: load,
       setting: (key, fallback = null) => (settings?.[key] === undefined ? fallback : settings[key]),
-      contact: settings?.contact_details || {},
-      socials: settings?.social_links || {},
+      contact: mergeNonEmpty(DEFAULT_CONTACT, settings?.contact_details),
+      socials: mergeNonEmpty(DEFAULT_SOCIALS, settings?.social_links),
       seo: settings?.seo_defaults || {},
       identity: settings?.site_identity || {},
       footer: settings?.footer || {},

@@ -2,11 +2,13 @@ import { query, parseJson } from '../config/db.js';
 
 export const SETTING_GROUPS = {
   site_identity: 'branding',
+  home_slider: 'homepage',
   home_hero: 'homepage',
   home_stats: 'homepage',
   welcome: 'homepage',
   home_about: 'homepage',
   why_choose: 'homepage',
+  home_school_life: 'homepage',
   home_cta: 'homepage',
   contact_details: 'contact',
   social_links: 'contact',
@@ -19,6 +21,7 @@ export const SETTING_GROUPS = {
   facilities_page: 'facilities',
   gallery_page: 'gallery',
   news_page: 'news',
+  events_page: 'events',
   contact_page: 'contact',
 };
 

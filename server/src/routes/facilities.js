@@ -37,7 +37,7 @@ router.get(
   '/',
   asyncHandler(async (req, res) => {
     const rows = await query('SELECT * FROM facilities WHERE is_published = 1 ORDER BY position ASC, id ASC');
-    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    res.set('Cache-Control', 'no-cache');
     res.json({ success: true, data: { facilities: rows.map(mapFacility) } });
   }),
 );
@@ -57,7 +57,7 @@ router.get(
   asyncHandler(async (req, res) => {
     const row = await queryOne('SELECT * FROM facilities WHERE slug = ? AND is_published = 1 LIMIT 1', [req.params.slug]);
     if (!row) throw notFound('That facility could not be found.');
-    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    res.set('Cache-Control', 'no-cache');
     res.json({ success: true, data: { facility: mapFacility(row) } });
   }),
 );

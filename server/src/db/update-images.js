@@ -177,9 +177,17 @@ export async function updateImages() {
       categoryMap[slug] = rows[0].id;
     }
 
-    console.log('[update-images] 7/7 Populating 39 new school photographs into gallery...');
+    console.log('[update-images] 7/7 Populating school photographs into gallery...');
     const galleryItems = [
       // School Life
+      ['Students at the In God We Trust Monument', 'students-in-god-we-trust', 'Students in school sweaters in front of the school motto monument and administration block.', 'school-life'],
+      ['Students Outside Administration Block', 'students-admin-block', 'Smiling learners gathered outside the Administration Block in Idudi.', 'school-life'],
+      ['Student Leaders at the Flagpole', 'student-leaders-flagpole', 'Student leaders posing together at the school flagpole monument.', 'school-life'],
+      ['Students Outside the Staff Room', 'students-staff-room', 'Learners in official school sweaters outside the Staff Room.', 'school-life'],
+      ['Students Walking Across Courtyard', 'students-courtyard-walk', 'Students walking together across the paved school courtyard.', 'school-life'],
+      ['Students Interacting in Courtyard', 'students-courtyard-lineup', 'Learners engaging in discussion on the campus courtyard.', 'school-life'],
+      ['Student Cohort at Flagpole', 'student-cohort-flagpole', 'A group of Tropical High School learners gathered at the flagpole.', 'school-life'],
+      ['Students by the Flagpole Monument', 'student-girls-flagpole', 'Students smiling together at the school flagpole.', 'school-life'],
       ['School Assembly at Main Gate', 'gate-assembly', 'Students gathered at the main school gate in Idudi.', 'school-life'],
       ['Campus Walkway and Blocks', 'campus-walkway', 'Learners moving between classrooms and administration blocks.', 'school-life'],
       ['O-Level Girls Campus Walk', 'olevel-girls-walk', 'Lower secondary students walking in their green school skirts.', 'school-life'],
@@ -193,6 +201,8 @@ export async function updateImages() {
       ['Safeguarding and Wellbeing Club', 'safeguarding-club', 'Members of the student safeguarding and child protection initiative.', 'school-life'],
 
       // Academics (Green = O-Level, Navy Blue = A-Level, Science Labs, Classrooms)
+      ['UACE 2025 UNEB Best Performers', 'uace-2025-best-performers', 'Tropical High School, Idudi UACE 2025 UNEB Best Performers across Sciences and Arts.', 'academics'],
+      ['UCE 2025 UNEB Best Performers', 'uce-2025-best-performers', 'Tropical High School, Idudi UCE 2025 UNEB Best Performers.', 'academics'],
       ['O-Level Student Body (Green Uniforms)', 'olevel-students', 'Senior One to Senior Four students in their green sweaters and skirts/trousers.', 'academics'],
       ['O-Level Cohort Assembly', 'olevel-lineup', 'Lower secondary learners lined up for morning academic briefing.', 'academics'],
       ['A-Level Candidates Cohort (Navy Blue Uniforms)', 'alevel-class-photo', 'Senior Five and Senior Six students in their official navy blue uniforms.', 'academics'],
@@ -210,6 +220,8 @@ export async function updateImages() {
       ['Senior Secondary Lesson', 'classroom-group-1', 'Classroom instruction in progress across science and arts subjects.', 'academics'],
 
       // Sports
+      ['Girls Sports Match on Campus Field', 'sports-netball-match', 'Students competing in a vibrant sports match on the Tropical High School grounds.', 'sports'],
+      ['Girls Sports Team & Coaches', 'sports-girls-team', 'Tropical High School girls sports team in black and yellow match kits with staff coaches.', 'sports'],
       ['Tropical High School Football Team Lineup', 'sports-team-lineup', 'School football team in their official blue and white match kits.', 'sports'],
       ['Team Huddle & Match Preparation', 'sports-huddle', 'Players and coaches strategizing before an inter-school match.', 'sports'],
       ['Sports Squad on Campus Grounds', 'sports-team-seated', 'Football squad seated together in front of the school administration.', 'sports'],

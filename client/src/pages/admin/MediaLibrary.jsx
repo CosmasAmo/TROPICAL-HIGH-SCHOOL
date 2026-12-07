@@ -83,7 +83,10 @@ export default function MediaLibrary() {
     if (!deleteDialog.item) return;
     setDeleteDialog((prev) => ({ ...prev, busy: true }));
     try {
-      await api.delete('/admin/upload', { data: { url: deleteDialog.item.url } });
+      await api.delete('/admin/upload', {
+        params: { url: deleteDialog.item.url },
+        data: { url: deleteDialog.item.url },
+      });
       toast.success('File deleted.');
       setDeleteDialog({ open: false, item: null, busy: false });
       await loadMedia();

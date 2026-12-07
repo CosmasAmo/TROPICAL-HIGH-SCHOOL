@@ -12,6 +12,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData, useDebouncedValue } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { SITE_IMAGES } from '../lib/siteImages';
+import { withDefaults } from '../lib/pageDefaults';
 import { cn, formatDate, pluralize } from '../lib/utils';
 
 function FeaturedArticle({ article }) {
@@ -77,7 +78,7 @@ function NewsSkeleton() {
 
 export default function News() {
   const { settings } = useSettings();
-  const page = settings?.news_page || {};
+  const page = withDefaults('news_page', settings?.news_page);
   const [params, setParams] = useSearchParams();
 
   const query = params.get('q') || '';
@@ -178,7 +179,7 @@ export default function News() {
           page.intro ||
           'Announcements, academic updates and news from the school community. School events and key dates will appear here as they are published.'
         }
-        imageUrl={SITE_IMAGES.campusWalkway}
+        imageUrl={page.hero_image || SITE_IMAGES.campusWalkway}
         imageAlt="Tropical High School campus in Idudi, Bugweri District"
         breadcrumbs={[{ label: 'News' }]}
       >

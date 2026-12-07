@@ -86,10 +86,29 @@ export async function saveDocument(buffer, folder = 'applications', originalName
 
 export async function removeFile(publicId) {
   if (!publicId) return;
-  try {
-    await fs.unlink(resolveInsideRoot(publicId.replace(/^\/?uploads\//, '')));
-  } catch (error) {
-    if (error.code !== 'ENOENT') console.error('[storage] Could not delete file:', error.message);
+  const relative = String(publicId).replace(/^\/?uploads\//, '').replace(/^\/+/, '');
+  if (!relative || relative.includes('..')) return;
+
+  const candidateRoots = [
+    root,
+    path.resolve(env.serverRoot, 'uploads'),
+    path.resolve(process.cwd(), 'server/uploads'),
+    path.resolve(process.cwd(), 'uploads'),
+    path.resolve(process.cwd(), 'client/dist/uploads'),
+    path.resolve(process.cwd(), 'client/public/uploads'),
+    path.resolve(env.serverRoot, '../client/dist/uploads'),
+    path.resolve(env.serverRoot, '../client/public/uploads'),
+  ];
+
+  const uniqueRoots = [...new Set(candidateRoots.map((r) => path.resolve(r)))];
+  for (const baseRoot of uniqueRoots) {
+    const target = path.resolve(baseRoot, relative);
+    if (target !== baseRoot && !target.startsWith(`${baseRoot}${path.sep}`)) continue;
+    try {
+      await fs.unlink(target);
+    } catch (error) {
+      if (error.code !== 'ENOENT') console.error('[storage] Could not delete file:', target, error.message);
+    }
   }
 }
 

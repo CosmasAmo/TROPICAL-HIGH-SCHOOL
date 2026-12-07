@@ -25,6 +25,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { api } from '../lib/api';
 import { SITE_IMAGES } from '../lib/siteImages';
+import { withDefaults } from '../lib/pageDefaults';
 
 const ACTIVITIES = [
   {
@@ -74,7 +75,7 @@ const SPORTS = [
 
 export default function SchoolLife() {
   const { settings, coreValues } = useSettings();
-  const page = settings?.school_life_page || {};
+  const page = withDefaults('school_life_page', settings?.school_life_page);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
   const { data: galleryData } = useAsyncData(async () => {
@@ -99,7 +100,7 @@ export default function SchoolLife() {
           page.intro ||
           'At Tropical High School, the school day is only part of the story. Co-curricular activities, sport, competition and shared school traditions help learners discover what they are capable of.'
         }
-        imageUrl={SITE_IMAGES.sportsCelebration}
+        imageUrl={page.hero_image || SITE_IMAGES.sportsCelebration}
         imageAlt="Students and staff at Tropical High School celebrating sports achievements"
         breadcrumbs={[{ label: 'School life' }]}
       >
@@ -121,14 +122,14 @@ export default function SchoolLife() {
           <Reveal className="relative">
             <div className="grid grid-cols-2 gap-4">
               <SmartImage
-                src={SITE_IMAGES.sportsHuddle}
+                src={page.activities_image_1 || SITE_IMAGES.sportsHuddle}
                 alt="Tropical High School sports team huddle"
                 className="aspect-[3/4] rounded-[6rem_2rem_2rem_2rem] shadow-soft"
               />
               <div className="mt-10 grid gap-4">
                 <SmartImage
-                  src={SITE_IMAGES.safeguardingClub}
-                  alt="Student clubs and co-curricular activities at Tropical High School"
+                  src={page.activities_image_2 || SITE_IMAGES.studentLeadersFlagpole}
+                  alt="Student leaders and clubs at Tropical High School flagpole"
                   className="aspect-square rounded-[2rem_2rem_6rem_2rem] shadow-soft"
                 />
                 <div className="rounded-3xl bg-gold-50 p-5">
@@ -201,10 +202,10 @@ export default function SchoolLife() {
           </div>
 
           {/* Tropical High School Sports Showcase Strip */}
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="overflow-hidden rounded-3xl border border-forest-900/10 shadow-soft">
               <SmartImage
-                src={SITE_IMAGES.sportsLineup}
+                src={page.sports_image_1 || SITE_IMAGES.sportsLineup}
                 alt="Tropical High School football team lineup"
                 className="aspect-[16/10] w-full"
                 imgClassName="transition duration-700 ease-editorial hover:scale-105"
@@ -212,16 +213,24 @@ export default function SchoolLife() {
             </div>
             <div className="overflow-hidden rounded-3xl border border-forest-900/10 shadow-soft">
               <SmartImage
-                src={SITE_IMAGES.sportsBall}
-                alt="Tropical High School sports ball raising celebration"
+                src={page.sports_image_2 || SITE_IMAGES.sportsNetballMatch}
+                alt="Tropical High School girls netball and sports match on campus grounds"
                 className="aspect-[16/10] w-full"
                 imgClassName="transition duration-700 ease-editorial hover:scale-105"
               />
             </div>
             <div className="overflow-hidden rounded-3xl border border-forest-900/10 shadow-soft">
               <SmartImage
-                src={SITE_IMAGES.sportsSeated}
-                alt="Tropical High School sports squad on campus grounds"
+                src={page.sports_image_3 || SITE_IMAGES.sportsGirlsTeam}
+                alt="Tropical High School girls sports team with coaches on campus"
+                className="aspect-[16/10] w-full"
+                imgClassName="transition duration-700 ease-editorial hover:scale-105"
+              />
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-forest-900/10 shadow-soft">
+              <SmartImage
+                src={page.sports_image_4 || SITE_IMAGES.sportsBall}
+                alt="Tropical High School sports ball raising celebration"
                 className="aspect-[16/10] w-full"
                 imgClassName="transition duration-700 ease-editorial hover:scale-105"
               />

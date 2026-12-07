@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp, GripVertical, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, GripVertical, Plus, Trash2 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { ICON_OPTIONS } from '../../lib/constants';
 import IconBadge from '../public/IconBadge';
@@ -93,6 +94,37 @@ export function DynamicField({ field, value, onChange, idPrefix = '' }) {
         onChange={onChange}
         folder={field.folder || 'school'}
         hint={field.hint}
+      />
+    );
+  }
+
+  if (field.type === 'list') {
+    return (
+      <ListEditor
+        label={field.label}
+        hint={field.hint}
+        items={Array.isArray(value) ? value : []}
+        onChange={onChange}
+        placeholder={field.placeholder || 'Add an item'}
+        addLabel={field.addLabel || 'Add item'}
+        numbered={Boolean(field.numbered)}
+      />
+    );
+  }
+
+  if (field.type === 'objectList') {
+    return (
+      <ObjectListEditor
+        label={field.label}
+        hint={field.hint}
+        items={Array.isArray(value) ? value : []}
+        onChange={onChange}
+        fields={field.fields || []}
+        itemLabel={field.itemLabel || 'Item'}
+        addLabel={field.addLabel || 'Add item'}
+        collapsible={Boolean(field.collapsible)}
+        summaryKey={field.summaryKey}
+        imageKey={field.imageKey}
       />
     );
   }
@@ -220,7 +252,29 @@ export function ListEditor({
   );
 }
 
-export function ObjectListEditor({ label, hint, items = [], onChange, fields = [], itemLabel = 'Item', addLabel = 'Add item' }) {
+export function ObjectListEditor({
+  label,
+  hint,
+  items = [],
+  onChange,
+  fields = [],
+  itemLabel = 'Item',
+  addLabel = 'Add item',
+  collapsible = false,
+  summaryKey = null,
+  imageKey = null,
+}) {
+  const [openIndices, setOpenIndices] = useState(() => new Set([0]));
+
+  const toggleOpen = (index) => {
+    setOpenIndices((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
+  };
+
   const blank = () =>
     fields.reduce((accumulator, field) => {
       accumulator[field.key] = field.defaultValue ?? (field.type === 'number' ? 0 : '');
@@ -232,61 +286,107 @@ export function ObjectListEditor({ label, hint, items = [], onChange, fields = [
     onChange(next);
   };
 
+  const addItem = () => {
+    const nextIndex = items.length;
+    onChange([...items, blank()]);
+    if (collapsible) {
+      setOpenIndices((prev) => new Set([...prev, nextIndex]));
+    }
+  };
+
   return (
     <div>
       {label ? <span className="admin-label">{label}</span> : null}
       <div className="space-y-3">
-        {items.map((item, index) => (
-          <div key={index} className="rounded-xl border border-forest-900/10 bg-forest-50/30 p-4">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-forest-900/45">
-                {itemLabel} {index + 1}
-              </p>
-              <div className="flex gap-0.5">
+        {items.map((item, index) => {
+          const isOpen = !collapsible || openIndices.has(index);
+          const summaryText =
+            (summaryKey && item?.[summaryKey]) || item?.headline || item?.title || item?.classLabel || item?.label || '';
+          const thumbUrl = (imageKey && item?.[imageKey]) || item?.imageUrl || item?.image_url || '';
+
+          return (
+            <div key={index} className="overflow-hidden rounded-2xl border border-forest-900/10 bg-forest-50/30">
+              <div className="flex items-center justify-between gap-3 px-4 py-3">
                 <button
                   type="button"
-                  onClick={() => onChange(move(items, index, index - 1))}
-                  disabled={index === 0}
-                  className="grid h-8 w-8 place-items-center rounded-lg text-forest-900/40 hover:bg-white hover:text-forest-900 disabled:opacity-25"
-                  aria-label="Move up"
+                  onClick={() => collapsible && toggleOpen(index)}
+                  className={cn(
+                    'flex min-w-0 flex-1 items-center gap-3 text-left',
+                    collapsible ? 'cursor-pointer' : 'cursor-default',
+                  )}
                 >
-                  <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  {collapsible ? (
+                    <span className="text-forest-900/45">
+                      {isOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    </span>
+                  ) : null}
+                  {thumbUrl ? (
+                    <img
+                      src={thumbUrl}
+                      alt=""
+                      className="h-10 w-14 shrink-0 rounded-lg border border-forest-900/10 object-cover"
+                    />
+                  ) : null}
+                  <div className="min-w-0">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-forest-700">
+                      {itemLabel} {index + 1}
+                    </p>
+                    {summaryText ? (
+                      <p className="truncate text-sm font-medium text-forest-950">{summaryText}</p>
+                    ) : null}
+                  </div>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onChange(move(items, index, index + 1))}
-                  disabled={index === items.length - 1}
-                  className="grid h-8 w-8 place-items-center rounded-lg text-forest-900/40 hover:bg-white hover:text-forest-900 disabled:opacity-25"
-                  aria-label="Move down"
-                >
-                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChange(items.filter((_, itemIndex) => itemIndex !== index))}
-                  className="grid h-8 w-8 place-items-center rounded-lg text-forest-900/35 hover:bg-red-50 hover:text-red-600"
-                  aria-label="Remove item"
-                >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-            <div className={cn('grid gap-3', fields.length > 2 ? 'sm:grid-cols-2' : '')}>
-              {fields.map((field) => (
-                <div key={field.key} className={field.fullWidth || field.type === 'textarea' || field.type === 'image' ? 'sm:col-span-2' : ''}>
-                  <DynamicField
-                    field={field}
-                    value={item?.[field.key]}
-                    onChange={(value) => updateItem(index, field.key, value)}
-                    idPrefix={`list-${index}-`}
-                  />
+                <div className="flex shrink-0 gap-0.5">
+                  <button
+                    type="button"
+                    onClick={() => onChange(move(items, index, index - 1))}
+                    disabled={index === 0}
+                    className="grid h-8 w-8 place-items-center rounded-lg text-forest-900/40 hover:bg-white hover:text-forest-900 disabled:opacity-25"
+                    aria-label="Move up"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChange(move(items, index, index + 1))}
+                    disabled={index === items.length - 1}
+                    className="grid h-8 w-8 place-items-center rounded-lg text-forest-900/40 hover:bg-white hover:text-forest-900 disabled:opacity-25"
+                    aria-label="Move down"
+                  >
+                    <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChange(items.filter((_, itemIndex) => itemIndex !== index))}
+                    className="grid h-8 w-8 place-items-center rounded-lg text-forest-900/35 hover:bg-red-50 hover:text-red-600"
+                    aria-label="Remove item"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 </div>
-              ))}
+              </div>
+              {isOpen ? (
+                <div className={cn('grid gap-3 border-t border-forest-900/10 bg-white/80 p-4', fields.length > 2 ? 'sm:grid-cols-2' : '')}>
+                  {fields.map((field) => (
+                    <div
+                      key={field.key}
+                      className={field.fullWidth || field.type === 'textarea' || field.type === 'image' ? 'sm:col-span-2' : ''}
+                    >
+                      <DynamicField
+                        field={field}
+                        value={item?.[field.key]}
+                        onChange={(value) => updateItem(index, field.key, value)}
+                        idPrefix={`list-${index}-`}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : null}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
-      <button type="button" onClick={() => onChange([...items, blank()])} className="btn-outline btn-sm mt-2">
+      <button type="button" onClick={addItem} className="btn-outline btn-sm mt-3">
         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
         {addLabel}
       </button>

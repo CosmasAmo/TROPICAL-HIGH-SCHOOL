@@ -180,6 +180,7 @@ export const galleryImageSchema = z.object({
   title: trimmed(2, 190, 'Enter an image title.'),
   altText: optionalString(255),
   caption: optionalString(500),
+  url: optionalString(1024),
   position: z.coerce.number().int().min(0).max(999).optional().default(0),
   isPublished: z.boolean().default(true),
 });

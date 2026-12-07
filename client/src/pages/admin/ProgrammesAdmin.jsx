@@ -7,6 +7,15 @@ import { ListEditor } from '../../components/admin/ListEditor';
 import { ImageField } from '../../components/admin/MediaPicker';
 import { api, apiMessage } from '../../lib/api';
 import { cn } from '../../lib/utils';
+import { useSettings } from '../../contexts/SettingsContext';
+import { DEPARTMENT_IMAGES } from '../../lib/siteImages';
+import { withDefaults } from '../../lib/pageDefaults';
+
+const DEPT_SETTING_KEYS = {
+  sciences: 'dept_sciences_image',
+  'arts-and-humanities': 'dept_arts_image',
+  'vocational-and-technical-studies': 'dept_vocational_image',
+};
 
 const EMPTY_PROGRAMME = {
   title: '',
@@ -27,6 +36,7 @@ const EMPTY_DEPARTMENT = {
   name: '',
   slug: '',
   description: '',
+  imageUrl: '',
   position: 0,
   isPublished: true,
 };
@@ -41,6 +51,8 @@ const EMPTY_SUBJECT = {
 };
 
 export default function ProgrammesAdmin() {
+  const { settings, reload: reloadSettings } = useSettings();
+  const academicsPage = withDefaults('academics_page', settings?.academics_page);
   const [tab, setTab] = useState('programmes'); // 'programmes' | 'departments'
   const [programmes, setProgrammes] = useState([]);
   const [departments, setDepartments] = useState([]);
@@ -132,6 +144,17 @@ export default function ProgrammesAdmin() {
     }
   };
 
+  const getDeptImage = (dept) => {
+    if (!dept) return '';
+    const namedKey = DEPT_SETTING_KEYS[dept.slug];
+    return (
+      (namedKey && academicsPage[namedKey]) ||
+      academicsPage.department_images?.[dept.slug] ||
+      DEPARTMENT_IMAGES[dept.slug] ||
+      ''
+    );
+  };
+
   // --- Department actions ---
   const openAddDept = () => {
     setDeptForm({ ...EMPTY_DEPARTMENT, position: departments.length });
@@ -143,6 +166,7 @@ export default function ProgrammesAdmin() {
       name: item.name || '',
       slug: item.slug || '',
       description: item.description || '',
+      imageUrl: getDeptImage(item),
       position: item.position ?? 0,
       isPublished: item.isPublished ?? true,
     });
@@ -157,13 +181,36 @@ export default function ProgrammesAdmin() {
     }
     setSavingDept(true);
     try {
+      const { imageUrl, ...deptPayload } = deptForm;
+      let savedDept;
       if (deptModal.isEdit && deptModal.item) {
-        await api.put(`/departments/${deptModal.item.id}`, deptForm);
+        const res = await api.put(`/departments/${deptModal.item.id}`, deptPayload);
+        savedDept = res.data?.data?.department;
         toast.success('Department updated.');
       } else {
-        await api.post('/departments', deptForm);
+        const res = await api.post('/departments', deptPayload);
+        savedDept = res.data?.data?.department;
         toast.success('Department created.');
       }
+
+      const deptSlug = savedDept?.slug || deptModal.item?.slug;
+      if (deptSlug && imageUrl !== undefined) {
+        const currentPageSettings = { ...(settings?.academics_page || {}) };
+        const nextDeptImages = { ...(currentPageSettings.department_images || {}) };
+        if (imageUrl) {
+          nextDeptImages[deptSlug] = imageUrl;
+        } else {
+          delete nextDeptImages[deptSlug];
+        }
+        currentPageSettings.department_images = nextDeptImages;
+        const namedKey = DEPT_SETTING_KEYS[deptSlug];
+        if (namedKey) {
+          currentPageSettings[namedKey] = imageUrl || '';
+        }
+        await api.put('/settings', { settings: { academics_page: currentPageSettings } });
+        await reloadSettings({ quiet: true });
+      }
+
       setDeptModal({ open: false, isEdit: false, item: null });
       await loadData();
     } catch (err) {
@@ -203,7 +250,7 @@ export default function ProgrammesAdmin() {
         await api.put(`/departments/subjects/${subjModal.item.id}`, subjForm);
         toast.success('Subject updated.');
       } else {
-        await api.post('/departments/subjects', subjForm);
+        await api.post(`/departments/${subjForm.departmentId}/subjects`, subjForm);
         toast.success('Subject added.');
       }
       setSubjModal({ open: false, isEdit: false, item: null, deptId: null });
@@ -369,15 +416,24 @@ export default function ProgrammesAdmin() {
           ) : (
             departments.map((d) => (
               <div key={d.id} className="admin-card overflow-hidden">
-                <header className="flex items-center justify-between border-b border-forest-900/10 bg-forest-50/40 px-5 py-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-sans text-base font-semibold text-forest-950">{d.name}</h3>
-                      {!d.isPublished && (
-                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.62rem] text-slate-500">Draft</span>
-                      )}
+                <header className="flex items-center justify-between gap-4 border-b border-forest-900/10 bg-forest-50/40 px-5 py-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    {getDeptImage(d) ? (
+                      <img
+                        src={getDeptImage(d)}
+                        alt={d.name}
+                        className="h-12 w-16 shrink-0 rounded-xl border border-forest-900/10 object-cover"
+                      />
+                    ) : null}
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-sans text-base font-semibold text-forest-950">{d.name}</h3>
+                        {!d.isPublished && (
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.62rem] text-slate-500">Draft</span>
+                        )}
+                      </div>
+                      {d.description && <p className="mt-0.5 text-xs text-forest-900/60">{d.description}</p>}
                     </div>
-                    {d.description && <p className="mt-0.5 text-xs text-forest-900/60">{d.description}</p>}
                   </div>
                   <div className="flex items-center gap-2">
                     <button
@@ -618,6 +674,14 @@ export default function ProgrammesAdmin() {
               placeholder="Department scope and aims..."
             />
           </FormField>
+
+          <ImageField
+            label="Department photo"
+            value={deptForm.imageUrl}
+            onChange={(url) => setDeptForm((prev) => ({ ...prev, imageUrl: url }))}
+            folder="school"
+            hint="Displayed on the department card on the Academics page."
+          />
 
           <div className="grid grid-cols-2 gap-4">
             <FormField label="Position">

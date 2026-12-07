@@ -7,6 +7,7 @@ import { newsSchema } from '../validation/schemas.js';
 import { getPagination, paginationMeta } from '../utils/pagination.js';
 import { uniqueSlug } from '../utils/slug.js';
 import { logActivity } from '../utils/activity.js';
+import { toMySqlDateTime } from '../utils/date.js';
 
 const router = express.Router();
 
@@ -69,7 +70,7 @@ router.get(
       ),
     ]);
 
-    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=180');
+    res.set('Cache-Control', 'no-cache');
     res.json({
       success: true,
       data: { articles: rows.map(mapArticle), pagination: paginationMeta(Number(countRows[0].total), page, limit) },
@@ -84,7 +85,7 @@ router.get(
       `SELECT c.*, (SELECT COUNT(*) FROM news_articles n WHERE n.category_id = c.id AND n.is_published = 1) AS article_count
        FROM news_categories c ORDER BY c.position ASC, c.name ASC`,
     );
-    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    res.set('Cache-Control', 'no-cache');
     res.json({
       success: true,
       data: {
@@ -196,7 +197,7 @@ router.get(
       `${baseSelect} WHERE n.is_published = 1 AND n.id <> ? ORDER BY COALESCE(n.published_at, n.created_at) DESC LIMIT 3`,
       [row.id],
     );
-    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=180');
+    res.set('Cache-Control', 'no-cache');
     res.json({ success: true, data: { article: mapArticle(row), related: related.map(mapArticle) } });
   }),
 );
@@ -223,7 +224,7 @@ router.post(
         body.author || req.user.name,
         body.isFeatured ? 1 : 0,
         body.isPublished ? 1 : 0,
-        body.publishedAt || (body.isPublished ? new Date().toISOString().slice(0, 19).replace('T', ' ') : null),
+        toMySqlDateTime(body.publishedAt) || (body.isPublished ? toMySqlDateTime(new Date()) : null),
         body.seoTitle || null,
         body.seoDescription || null,
         req.user.id,
@@ -260,7 +261,7 @@ router.put(
         body.author || req.user.name,
         body.isFeatured ? 1 : 0,
         body.isPublished ? 1 : 0,
-        body.publishedAt || existing.published_at,
+        toMySqlDateTime(body.publishedAt) || toMySqlDateTime(existing.published_at) || (body.isPublished ? toMySqlDateTime(new Date()) : null),
         body.seoTitle || null,
         body.seoDescription || null,
         req.params.id,
